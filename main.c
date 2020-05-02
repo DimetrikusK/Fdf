@@ -17,12 +17,12 @@ int     main(int argc, char **argv)
     int j;
 
     i = 0;
-    while (i < data->visota)
+    while (i < data->y_height)
     {
         j = 0;
-        while (j < data->shirina)
+        while (j < data->x_width)
         {
-            printf("%3d", data->chislo[i][j]);
+            printf("%3d", data->z_matrix[i][j]);
             j++;
         }
         printf("\n");
