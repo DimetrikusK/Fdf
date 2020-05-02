@@ -5,9 +5,10 @@
 
 typedef struct
 {
-    int     shirina;
-    int     visota;
-    int     **chislo;
+    int     x_width;
+    int     y_height;
+    int     **z_matrix;
+    int     color;
 
 }           fdf;
 

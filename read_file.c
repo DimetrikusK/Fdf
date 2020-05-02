@@ -1,34 +1,35 @@
 #include "fdf.h"
 
-int visota(char *file_name)
+
+int y_height(char *file_name)
 {
     char *line;
     int fd;
-    int visota;
+    int y_height;
 
     fd = open(file_name, O_RDONLY, 0);
-    visota = 0;
+    y_height = 0;
     while (get_next_line(fd, &line))
     {
-       visota++;
+       y_height++;
        free(line);
     }
     close(fd);
-    return (visota);
+    return (y_height);
 }
 
-int    shirina(char *file_name)
+int    x_width(char *file_name)
 {
-    int shirina;
+    int x_width;
     int fd;
     char *line;
 
     fd = open(file_name, O_RDONLY, 0);
     get_next_line(fd, &line);
-    shirina = ft_wdcounter(line, ' ');
+    x_width = ft_wdcounter(line, ' ');
     free(line);
     close(fd);
-    return(shirina);
+    return(x_width);
 }
 
 void    file_matrix(int *z_line, char *line)
@@ -47,27 +48,37 @@ void    file_matrix(int *z_line, char *line)
     free(nums);
 }
 
+void    color (int x, int y, int x1, int y1, fdf *data)
+{
+    int z;
+    int z1;
+
+    z = data->z_matrix[(int)y][(int)x];
+    z1 = data->z_matrix[(int)y1][(int)x1];
+    data->color = (z) ? 0xfc0345 : 0xBBFAFF;
+}
+
 void    read_file(char *file_name, fdf *data)
 {
     int fd;
     char *line;
     int i;
 
-    data->visota = visota(file_name);
-    data->shirina = shirina(file_name);
-    data->chislo= (int **)malloc(sizeof(int*) * (data->visota + 1));
+    data->y_height = y_height(file_name);
+    data->x_width = x_width(file_name);
+    data->z_matrix = (int **)malloc(sizeof(int*) * (data->y_height + 1));
     i=0;
-    while (i <= data->visota)
-        data->chislo[i++] = (int*)malloc(sizeof(int) * (data->shirina + 1));
+    while (i <= data->y_height)
+        data->z_matrix[i++] = (int*)malloc(sizeof(int) * (data->x_width + 1));
     fd = open(file_name, O_RDONLY, 0);
     i = 0;
     while (get_next_line(fd, &line))
     {
-        file_matrix(data->chislo[i], line);
+        file_matrix(data->z_matrix[i], line);
         free(line);
         i++;
     }
     close(fd);
-    data->chislo[i] = NULL;
+    data->z_matrix[i] = NULL;
 
 }
