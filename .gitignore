@@ -1,0 +1,5 @@
+cmake-build-debug
+a.out
+*.o
+.idea
+.DS_Store

@@ -1,32 +1,26 @@
 #include "fdf.h"
 
-//int     deal_key(int key, void *data)
-//{
-//    printf("%d", key);
-//    return(0);
-//}
-
-int     main(int argc, char **argv)
+int     main(int ac, char **av)
 {
-    fdf *data;
+    t_pixel *pixel;
+    t_data *data;
 
-    data = (fdf*)malloc(sizeof(fdf));
-    read_file(argv[1], data);
+	if (ac == 2)
+	{
+		if (!(data = (t_data *) malloc(sizeof(t_data))) || !(pixel = (t_pixel *) malloc(sizeof(t_pixel))))
+		{
+			perror("маллок не сработал)");
+			exit(1);
+		}
+		read_file(av[1], data); // тут валидация
+		write_list(av[1], pixel, data); // тут запись в файл
+		check_struct(pixel); // это просто посмотреть что записалось в листы
 
-    int i;
-    int j;
-
-    i = 0;
-    while (i < data->y_height)
-    {
-        j = 0;
-        while (j < data->x_width)
-        {
-            printf("%3d", data->z_matrix[i][j]);
-            j++;
-        }
-        printf("\n");
-        i++;
-    }
-
+		free(data);
+		// тут надо пофришить pixel
+	}
+	else
+	{
+		return (write(1, "usage: fdf file_with_map\n", 25));
+	}
 }
