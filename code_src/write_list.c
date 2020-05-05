@@ -25,6 +25,7 @@ void check_struct(t_pixel *pixel)
 		printf("pixel->color = %d \n\n", pixel->color);
 		pixel = pixel->next;
 	}
+	printf("прочитано");
 }
 
 // тут я проверяю флаг цвета и если с цветом все было ок то перевожу его в инт

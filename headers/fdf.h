@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/05/05 11:42:27 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/05/05 19:58:36 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,10 @@ void				check_struct(t_pixel *pixel);
 int					has_a_color(char *item);
 int					color_is_valid(char *color);
 int					color(char *item, t_data *data);
-
+void				error_exit(char *text, int code);
+void				file_validation(char *filename);
+void				free_error_exit(char *text, int code, t_pixel *pixel, t_data *data);
+void 				free_list(t_pixel *pixel);
 
 
 #endif

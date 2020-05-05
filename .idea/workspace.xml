@@ -12,7 +12,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="367643f5-2d17-4ce6-8951-64a866ee9216" name="Default" comment="">
+      <change afterPath="$PROJECT_DIR$/code_src/errors.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/code_src/file_validation.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/code_src/tear_down.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/a.out" beforeDir="false" afterPath="$PROJECT_DIR$/a.out" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/code_src/main.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/main.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/code_src/read_file.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/read_file.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/code_src/write_list.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/write_list.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/headers/fdf.h" beforeDir="false" afterPath="$PROJECT_DIR$/headers/fdf.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,6 +31,7 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Debug" />
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
@@ -43,7 +53,7 @@
     <property name="last_opened_file_path" value="$PROJECT_DIR$" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
-    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+    <property name="settings.editor.selected.configurable" value="preferences.42Header" />
   </component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
@@ -57,7 +67,7 @@
       <recent name="$PROJECT_DIR$" />
     </key>
   </component>
-  <component name="RunManager" selected="Makefile.all (2)">
+  <component name="RunManager" selected="CMake Application.Build All">
     <configuration name="Build All" type="CMakeRunConfiguration" factoryName="Application" PROGRAM_PARAMS="$PROJECT_DIR$/test_map/42.fdf" WORKING_DIR="file://$PROJECT_DIR$" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Fdf" TARGET_NAME="a.out" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Fdf" RUN_TARGET_NAME="a.out">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
@@ -123,7 +133,7 @@
       <updated>1588151551909</updated>
       <workItem from="1588151553262" duration="4913000" />
       <workItem from="1588536685552" duration="40510000" />
-      <workItem from="1588665432550" duration="12789000" />
+      <workItem from="1588665432550" duration="26044000" />
     </task>
     <servers />
   </component>
@@ -139,10 +149,10 @@
       <screen x="0" y="23" width="1440" height="833" />
     </state>
     <state x="257" y="102" key="#C/C++/0.23.1440.833@0.23.1440.833" timestamp="1588594593191" />
-    <state x="244" y="84" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1588677163518">
+    <state x="244" y="84" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1588699682283">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state x="244" y="84" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.23.1440.833@0.23.1440.833" timestamp="1588677163518" />
+    <state x="244" y="84" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.23.1440.833@0.23.1440.833" timestamp="1588699682283" />
     <state x="498" y="232" key="#com.intellij.fileTypes.FileTypeChooser" timestamp="1588665633968">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
@@ -151,86 +161,75 @@
       <screen x="0" y="23" width="1440" height="833" />
     </state>
     <state x="551" y="228" key="EnvironmentVariablesDialog/0.23.1440.833@0.23.1440.833" timestamp="1588663873970" />
-    <state width="1189" height="204" key="GridCell.Tab.0.bottom" timestamp="1588686050244">
+    <state width="933" height="211" key="GridCell.Tab.0.bottom" timestamp="1588701389988">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state width="1189" height="204" key="GridCell.Tab.0.bottom/0.23.1440.833@0.23.1440.833" timestamp="1588686050244" />
-    <state width="1189" height="204" key="GridCell.Tab.0.center" timestamp="1588686050243">
+    <state width="933" height="211" key="GridCell.Tab.0.bottom/0.23.1440.833@0.23.1440.833" timestamp="1588701389988" />
+    <state width="933" height="211" key="GridCell.Tab.0.center" timestamp="1588701389987">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state width="1189" height="204" key="GridCell.Tab.0.center/0.23.1440.833@0.23.1440.833" timestamp="1588686050243" />
-    <state width="1189" height="204" key="GridCell.Tab.0.left" timestamp="1588686050242">
+    <state width="933" height="211" key="GridCell.Tab.0.center/0.23.1440.833@0.23.1440.833" timestamp="1588701389987" />
+    <state width="933" height="211" key="GridCell.Tab.0.left" timestamp="1588701389985">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state width="1189" height="204" key="GridCell.Tab.0.left/0.23.1440.833@0.23.1440.833" timestamp="1588686050242" />
-    <state width="1189" height="204" key="GridCell.Tab.0.right" timestamp="1588686050243">
+    <state width="933" height="211" key="GridCell.Tab.0.left/0.23.1440.833@0.23.1440.833" timestamp="1588701389985" />
+    <state width="933" height="211" key="GridCell.Tab.0.right" timestamp="1588701389987">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state width="1189" height="204" key="GridCell.Tab.0.right/0.23.1440.833@0.23.1440.833" timestamp="1588686050243" />
-    <state width="1189" height="254" key="GridCell.Tab.1.bottom" timestamp="1588685763642">
+    <state width="933" height="211" key="GridCell.Tab.0.right/0.23.1440.833@0.23.1440.833" timestamp="1588701389987" />
+    <state width="933" height="262" key="GridCell.Tab.1.bottom" timestamp="1588701387564">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state width="1189" height="254" key="GridCell.Tab.1.bottom/0.23.1440.833@0.23.1440.833" timestamp="1588685763642" />
-    <state width="1189" height="254" key="GridCell.Tab.1.center" timestamp="1588685763642">
+    <state width="933" height="262" key="GridCell.Tab.1.bottom/0.23.1440.833@0.23.1440.833" timestamp="1588701387564" />
+    <state width="933" height="262" key="GridCell.Tab.1.center" timestamp="1588701387563">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state width="1189" height="254" key="GridCell.Tab.1.center/0.23.1440.833@0.23.1440.833" timestamp="1588685763642" />
-    <state width="1189" height="254" key="GridCell.Tab.1.left" timestamp="1588685763641">
+    <state width="933" height="262" key="GridCell.Tab.1.center/0.23.1440.833@0.23.1440.833" timestamp="1588701387563" />
+    <state width="933" height="262" key="GridCell.Tab.1.left" timestamp="1588701387563">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state width="1189" height="254" key="GridCell.Tab.1.left/0.23.1440.833@0.23.1440.833" timestamp="1588685763641" />
-    <state width="1189" height="254" key="GridCell.Tab.1.right" timestamp="1588685763642">
+    <state width="933" height="262" key="GridCell.Tab.1.left/0.23.1440.833@0.23.1440.833" timestamp="1588701387563" />
+    <state width="933" height="262" key="GridCell.Tab.1.right" timestamp="1588701387564">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state width="1189" height="254" key="GridCell.Tab.1.right/0.23.1440.833@0.23.1440.833" timestamp="1588685763642" />
-    <state x="443" y="38" key="SettingsEditor" timestamp="1588688123472">
+    <state width="933" height="262" key="GridCell.Tab.1.right/0.23.1440.833@0.23.1440.833" timestamp="1588701387564" />
+    <state x="443" y="38" key="SettingsEditor" timestamp="1588692829063">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state x="443" y="38" key="SettingsEditor/0.23.1440.833@0.23.1440.833" timestamp="1588688123472" />
+    <state x="443" y="38" key="SettingsEditor/0.23.1440.833@0.23.1440.833" timestamp="1588692829063" />
     <state x="473" y="288" key="com.intellij.ide.util.TipDialog" timestamp="1588665505249">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
     <state x="473" y="288" key="com.intellij.ide.util.TipDialog/0.23.1440.833@0.23.1440.833" timestamp="1588665505249" />
-    <state x="437" y="179" width="837" height="550" key="find.popup" timestamp="1588664555891">
+    <state x="437" y="179" width="837" height="550" key="find.popup" timestamp="1588691706693">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state x="437" y="179" width="837" height="550" key="find.popup/0.23.1440.833@0.23.1440.833" timestamp="1588664555891" />
-    <state x="379" y="74" key="refactoring.ChangeSignatureDialog" timestamp="1588596989218">
+    <state x="437" y="179" width="837" height="550" key="find.popup/0.23.1440.833@0.23.1440.833" timestamp="1588691706693" />
+    <state x="379" y="74" key="refactoring.ChangeSignatureDialog" timestamp="1588695254323">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state x="379" y="74" key="refactoring.ChangeSignatureDialog/0.23.1440.833@0.23.1440.833" timestamp="1588596989218" />
+    <state x="379" y="74" key="refactoring.ChangeSignatureDialog/0.23.1440.833@0.23.1440.833" timestamp="1588695254323" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
           <url>file://$PROJECT_DIR$/code_src/write_list.c</url>
-          <line>29</line>
-          <option name="timeStamp" value="11" />
+          <line>64</line>
+          <option name="timeStamp" value="17" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="com.jetbrains.cidr.execution.debugger.OCBreakpointType">
-          <url>file://$PROJECT_DIR$/code_src/write_list.c</url>
-          <line>50</line>
-          <option name="timeStamp" value="12" />
+          <url>file://$PROJECT_DIR$/code_src/read_file.c</url>
+          <line>7</line>
+          <option name="timeStamp" value="18" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
     <watches-manager>
       <configuration name="CMakeRunConfiguration">
-        <watch expression="pixel-&gt;x" language="ObjectiveC" />
-        <watch expression="pixel-&gt;y" language="ObjectiveC" />
-        <watch expression="*numbers" language="ObjectiveC" />
-        <watch expression="pixel-&gt;z" language="ObjectiveC" />
-        <watch expression="line[x]" language="ObjectiveC" />
-        <watch expression="numbers[1]" language="ObjectiveC" />
-        <watch expression="*numbers" language="ObjectiveC" />
-        <watch expression="data-&gt;color" language="ObjectiveC" />
-        <watch expression="pixel-&gt;color" language="ObjectiveC" />
-        <watch expression="numbers[18]" language="ObjectiveC" />
-        <watch expression="numbers[19]" language="ObjectiveC" />
-        <watch expression="numbers[20]" language="ObjectiveC" />
-        <watch expression="numbers[21]" language="ObjectiveC" />
         <watch expression="numbers[22]" language="ObjectiveC" />
+        <watch expression="data-&gt;y_height" language="ObjectiveC" />
+        <watch expression="data-&gt;x_width" language="ObjectiveC" />
       </configuration>
     </watches-manager>
   </component>

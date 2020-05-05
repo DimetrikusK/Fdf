@@ -1,0 +1,67 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   file_validation.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2020/05/05 18:43:50 by dtaisha           #+#    #+#             */
+/*   Updated: 2020/05/05 19:38:52 by dtaisha          ###   ########lyon.fr   */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../headers/fdf.h"
+
+static int		check_end(char *name)
+{
+	char	*end;
+
+	end = NULL;
+	if ((end = ft_strrchr(name, '.')))
+		if (!(ft_strcmp(end, ".fdf")))
+			return (1);
+	return (0);
+}
+
+static int		check_open(char *filename)
+{
+	int		fd;
+
+	fd = 0;
+	if (!(fd = open(filename, O_RDONLY, 0)))
+		return (0);
+	close(fd);
+	return (1);
+}
+
+static int		check_emptynes(char *filename)
+{
+	int		fd;
+	char	*line;
+
+	fd = 0;
+	line = NULL;
+	fd = open(filename, O_RDONLY, 0);
+	get_next_line(fd, &line);
+	if (line == NULL)
+	{
+		close(fd);
+		return (0);
+	}
+	while (get_next_line(fd, &line))
+		free(line);
+	close(fd);
+	return (1);
+}
+
+void file_validation(char *filename)
+{
+	if (!check_end(filename))
+		error_exit("end of file isn't correct", 1);
+	if (!check_open(filename))
+		error_exit("something wrong with fd", 1);
+	if (!check_emptynes(filename))
+		error_exit("file is empty", 1);
+}
+
+

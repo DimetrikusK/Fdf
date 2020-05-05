@@ -7,8 +7,8 @@ int y_height(char *file_name)
     int fd;
     int y_height;
 
-    fd = open(file_name, O_RDONLY, 0);
     y_height = 0;
+	fd = open(file_name, O_RDONLY, 0);
     while (get_next_line(fd, &line))
     {
        y_height++;
@@ -21,9 +21,9 @@ int y_height(char *file_name)
 // тут считаем айтемы в строке и заодно проверяю на то что в каждой строке одинаковое кол-во точек
 int    x_width(char *file_name)
 {
-    int x_width;
-    int fd;
-    char *line;
+    size_t		x_width;
+    int			fd;
+    char		*line;
 
     fd = open(file_name, O_RDONLY, 0);
 	get_next_line(fd, &line);
@@ -107,13 +107,15 @@ void		read_file(char *file_name, t_data *data)
     char *line;
     int i;
 
+    fd = 0;
+    line = NULL;
     data->file_name = file_name; //тут записываю название файла в стуктуру что бы потом использовать в графической части
     data->color = 0;// это флаг для цветов по умолчанию 0 значит цветов в карте нет
     data->y_height = y_height(file_name);// тут записываю в структурку кол-во строк
     data->x_width = x_width(file_name);// тут записываю в структурку количество точек в строке
 
-    fd = open(file_name, O_RDONLY, 0);
     i = 0;
+	fd = open(file_name, O_RDONLY, 0);
     while (get_next_line(fd, &line))
     {
         z_checker(line, data); // тут будет валидироваться значения по z (цифра и цвет)
@@ -122,3 +124,4 @@ void		read_file(char *file_name, t_data *data)
     }
     close(fd);
 }
+
