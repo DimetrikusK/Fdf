@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/05/05 19:58:36 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/05/05 20:02:28 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ typedef struct s_data
 
 void				read_file(char *file_name, t_data *data);
 void 				write_list(char *file_name, t_pixel *pixel, t_data *data);
-void				check_struct(t_pixel *pixel);
+void				check_struct(t_pixel *pixel, t_data *data);
 int					has_a_color(char *item);
 int					color_is_valid(char *color);
 int					color(char *item, t_data *data);

@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:26:06 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/05/05 19:58:36 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/05/05 20:17:11 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int     main(int ac, char **av)
 		data->head_pixel = pixel;
 		read_file(av[1], data); // тут валидация
 		write_list(av[1], pixel, data); // тут запись в листы
-		check_struct(pixel); // это просто посмотреть что записалось в листы
+		check_struct(pixel, data); // это просто посмотреть что записалось в листы
 
 		free(data);
 		free_list(pixel);

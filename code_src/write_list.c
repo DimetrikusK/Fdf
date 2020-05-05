@@ -15,12 +15,15 @@ t_pixel *next(t_pixel *pixel)
 
 // show what was written in lists of structures
 //тут чисто для проверки печатать че там в листах
-void check_struct(t_pixel *pixel)
+void check_struct(t_pixel *pixel, t_data *data)
 {
 	while (pixel)
 	{
 		printf("pixel->x = %d \n", pixel->x);
 		printf("pixel->y = %d \n", pixel->y);
+		printf("pixel->z = %d \n", pixel->z);
+		printf("data->y_height = %d \n", data->y_height);
+		printf("data->x_width = %d \n", data->x_width);
 		printf("pixel->z = %d \n", pixel->z);
 		printf("pixel->color = %d \n\n", pixel->color);
 		pixel = pixel->next;
@@ -65,7 +68,7 @@ void write_list(char *file_name, t_pixel *pixel, t_data *data)
 			pixel = (y == (data->y_height) -1 && x == data->x_width) ? NULL : next(pixel); // если еще есть точки то создаю еще одну ноду со структурой
 			numbers++;
 		}
-		ft_free_arr(tmp, 19);
+		ft_free_arr(tmp, data->y_height);
 		free(line);
 		y++;
 	}

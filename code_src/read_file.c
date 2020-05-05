@@ -12,7 +12,8 @@ int y_height(char *file_name)
     while (get_next_line(fd, &line))
     {
        y_height++;
-       free(line);
+       if (line)
+       		free(line);
     }
     close(fd);
     return (y_height);
@@ -36,7 +37,8 @@ int    x_width(char *file_name)
 			perror("Разное кол-во элеменов");
 			exit(1);
 		}
-		free(line);
+		if (line)
+			free(line);
 	}
 //    free(line);
     close(fd);
@@ -119,7 +121,8 @@ void		read_file(char *file_name, t_data *data)
     while (get_next_line(fd, &line))
     {
         z_checker(line, data); // тут будет валидироваться значения по z (цифра и цвет)
-        free(line);
+        if (line)
+        	free(line);
         i++;
     }
     close(fd);
