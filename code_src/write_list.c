@@ -4,6 +4,7 @@
 
 #include "../headers/fdf.h"
 
+// это создается новая нода листов ты пидор
 t_pixel *next(t_pixel *pixel)
 {
 	t_pixel *tmp;
@@ -13,6 +14,7 @@ t_pixel *next(t_pixel *pixel)
 }
 
 // show what was written in lists of structures
+//тут чисто для проверки печатать че там в листах
 void check_struct(t_pixel *pixel)
 {
 	while (pixel)
@@ -25,6 +27,8 @@ void check_struct(t_pixel *pixel)
 	}
 }
 
+// тут я проверяю флаг цвета и если с цветом все было ок то перевожу его в инт
+// иначе впиливаю дефолтный белый
 int		color(char *item, t_data *data)
 {
 	if (data->color == 1)
@@ -34,6 +38,7 @@ int		color(char *item, t_data *data)
 }
 
 // write coordinates into lists of structures
+// если сюда дошло значить все валидное и здесь происходит запись в структуры листов
 void write_list(char *file_name, t_pixel *pixel, t_data *data)
 {
 	int fd;
@@ -48,7 +53,7 @@ void write_list(char *file_name, t_pixel *pixel, t_data *data)
 	while (get_next_line(fd, &line))
 	{
 		x = 0;
-		numbers = ft_strsplit(line, ' ');
+		numbers = ft_strsplit(line, ' '); // сплитую значения в строке
 		tmp = numbers;
 		while (*numbers)
 		{
@@ -56,7 +61,7 @@ void write_list(char *file_name, t_pixel *pixel, t_data *data)
 			pixel->y = y;
 			pixel->z = ft_atoi(*numbers);
 			pixel->color = color(*numbers, data);
-			pixel = (y == (data->y_height) -1 && x == data->x_width) ? NULL : next(pixel);
+			pixel = (y == (data->y_height) -1 && x == data->x_width) ? NULL : next(pixel); // если еще есть точки то создаю еще одну ноду со структурой
 			numbers++;
 		}
 		ft_free_arr(tmp, 19);

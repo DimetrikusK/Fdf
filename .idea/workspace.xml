@@ -12,41 +12,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="367643f5-2d17-4ce6-8951-64a866ee9216" name="Default" comment="">
-      <change afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/code_src/main.c" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/headers/fdf.h" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/libft/ft_atoi_base.c" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/libft/ft_is_hex.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/a.out" beforeDir="false" afterPath="$PROJECT_DIR$/a.out" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/fdf.h" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/ft_atoi_base.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/Makefile" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_atoi.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_memccpy.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_memdel.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_strcat.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_strchr.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_strclr.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_strcpy.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_strdel.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_strjoin.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_strlcat.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_strlen.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_strncat.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_strnew.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_strnstr.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_strsplit.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_strsub.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_wdcounter.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/get_next_line.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/libft.h" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.c" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/read_file.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/read_file.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/write_list.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/write_list.c" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -157,7 +123,7 @@
       <updated>1588151551909</updated>
       <workItem from="1588151553262" duration="4913000" />
       <workItem from="1588536685552" duration="40510000" />
-      <workItem from="1588665432550" duration="10775000" />
+      <workItem from="1588665432550" duration="12789000" />
     </task>
     <servers />
   </component>
@@ -217,10 +183,10 @@
       <screen x="0" y="23" width="1440" height="833" />
     </state>
     <state width="1189" height="254" key="GridCell.Tab.1.right/0.23.1440.833@0.23.1440.833" timestamp="1588685763642" />
-    <state x="443" y="38" key="SettingsEditor" timestamp="1588676847669">
+    <state x="443" y="38" key="SettingsEditor" timestamp="1588688123472">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state x="443" y="38" key="SettingsEditor/0.23.1440.833@0.23.1440.833" timestamp="1588676847669" />
+    <state x="443" y="38" key="SettingsEditor/0.23.1440.833@0.23.1440.833" timestamp="1588688123472" />
     <state x="473" y="288" key="com.intellij.ide.util.TipDialog" timestamp="1588665505249">
       <screen x="0" y="23" width="1440" height="833" />
     </state>

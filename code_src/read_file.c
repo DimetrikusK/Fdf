@@ -1,6 +1,6 @@
 #include "../headers/fdf.h"
 
-
+// тут считаем строки
 int y_height(char *file_name)
 {
     char *line;
@@ -18,6 +18,7 @@ int y_height(char *file_name)
     return (y_height);
 }
 
+// тут считаем айтемы в строке и заодно проверяю на то что в каждой строке одинаковое кол-во точек
 int    x_width(char *file_name)
 {
     int x_width;
@@ -42,6 +43,8 @@ int    x_width(char *file_name)
     return(x_width);
 }
 
+// тут проверяется цвет. если цвет валидный то устанавливается влаг в структурку data.color
+// если хоть раз пришло не валидное значение цвета то устанавливается флаг -1 и цвет будет дефолтным
 void    z_checker(char *line, t_data *data)
 {
     char **nums;
@@ -104,16 +107,16 @@ void		read_file(char *file_name, t_data *data)
     char *line;
     int i;
 
-    data->file_name = file_name;
-    data->color = 0;
-    data->y_height = y_height(file_name);
-    data->x_width = x_width(file_name);
+    data->file_name = file_name; //тут записываю название файла в стуктуру что бы потом использовать в графической части
+    data->color = 0;// это флаг для цветов по умолчанию 0 значит цветов в карте нет
+    data->y_height = y_height(file_name);// тут записываю в структурку кол-во строк
+    data->x_width = x_width(file_name);// тут записываю в структурку количество точек в строке
 
     fd = open(file_name, O_RDONLY, 0);
     i = 0;
     while (get_next_line(fd, &line))
     {
-        z_checker(line, data);
+        z_checker(line, data); // тут будет валидироваться значения по z (цифра и цвет)
         free(line);
         i++;
     }

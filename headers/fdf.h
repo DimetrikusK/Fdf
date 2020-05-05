@@ -15,16 +15,19 @@
 
 #include "../libft/libft.h"
 
+//это структурка для параметров пикселя
 typedef struct s_pixel
 {
     int 			x;
     int 			y;
     int				z;
     int     		color;
-    struct s_pixel	*next;
+    struct s_pixel	*next; // указатель на следующую такую же структурку
 
 }           		t_pixel;
 
+//это структурка со всякой нужной инфой которую в дальнейшем можно поюзать
+// типо кол-ва строк столбцов. флаг цвета. имя карты
 typedef struct s_data
 {
 	int				x_width;
