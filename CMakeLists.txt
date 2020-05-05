@@ -22,9 +22,11 @@ add_executable(a.out
         libft/ft_cnt_w.c
         libft/ft_atoi.c
         libft/ft_memccpy.c
+        libft/ft_strcmp.c
         libft/ft_memdel.c
         libft/ft_strcat.c
         libft/ft_strchr.c
+        libft/ft_strrchr.c
         libft/ft_strclr.c
         libft/ft_strcpy.c
         libft/ft_strdel.c
@@ -38,4 +40,4 @@ add_executable(a.out
         code_src/main.c
         libft/ft_atoi_base.c
         code_src/read_file.c
-        code_src/write_list.c libft/ft_is_space.c libft/ft_is_hex.c)
+        code_src/write_list.c libft/ft_is_space.c libft/ft_is_hex.c code_src/file_validation.c code_src/errors.c code_src/tear_down.c)

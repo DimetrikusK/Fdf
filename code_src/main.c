@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:26:06 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/05/05 16:49:03 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/05/05 19:58:36 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,27 +17,20 @@ int     main(int ac, char **av)
     t_pixel *pixel;
     t_data *data;
 
+    pixel = NULL;
+    data = NULL;
 	if (ac == 2)
 	{
+		file_validation(av[1]);
 		if (!(data = (t_data *) malloc(sizeof(t_data))) || !(pixel = (t_pixel *) malloc(sizeof(t_pixel))))
-		{
-			perror("маллок не сработал)");
-			exit(1);
-		}
+			free_error_exit("malloc error", 1, pixel, data);
 		data->head_pixel = pixel;
 		read_file(av[1], data); // тут валидация
 		write_list(av[1], pixel, data); // тут запись в листы
-//		check_struct(pixel); // это просто посмотреть что записалось в листы
+		check_struct(pixel); // это просто посмотреть что записалось в листы
 
-		//тут фришатся листы и я потом это вынесу
 		free(data);
-		t_pixel *tmp;
-		while (pixel)
-		{
-			tmp = pixel->next;
-			free(pixel);
-			pixel = tmp;
-		}
+		free_list(pixel);
 		// что бы чекать утечки
 //		while (1)
 //			continue;
