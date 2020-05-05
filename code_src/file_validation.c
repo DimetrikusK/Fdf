@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 18:43:50 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/05/05 19:38:52 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/05/05 20:56:27 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,8 @@ static int		check_emptynes(char *filename)
 		return (0);
 	}
 	while (get_next_line(fd, &line))
-		free(line);
+		if (line)
+			free(line);
 	close(fd);
 	return (1);
 }
