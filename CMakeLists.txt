@@ -3,10 +3,23 @@ project(Fdf C)
 
 set(CMAKE_C_STANDARD 11)
 
-include_directories(.)
+include_directories(/test_map)
 include_directories(/libft)
 
 add_executable(a.out
+        libft/ft_strchr.c
+        libft/ft_strlen.c
+        libft/ft_strsplit.c
+        libft/ft_isdigit.c
+        libft/ft_cnt_l.c
+        libft/ft_free_arr.c
+        libft/ft_memcpy.c
+        libft/ft_memcmp.c
+        libft/ft_memset.c
+        libft/ft_strdup.c
+        libft/libft.h
+        libft/get_next_line.c
+        libft/ft_cnt_w.c
         libft/ft_atoi.c
         libft/ft_memccpy.c
         libft/ft_memdel.c
@@ -17,16 +30,12 @@ add_executable(a.out
         libft/ft_strdel.c
         libft/ft_strjoin.c
         libft/ft_strlcat.c
-        libft/ft_strlen.c
         libft/ft_strncat.c
         libft/ft_strnew.c
         libft/ft_strnstr.c
-        libft/ft_strsplit.c
         libft/ft_strsub.c
-        libft/ft_wdcounter.c
-        libft/get_next_line.c
-        libft/libft.h
-        fdf.h
-        main.c
-        ft_atoi_base.c
-        read_file.c write_list.c)
+        headers/fdf.h
+        code_src/main.c
+        libft/ft_atoi_base.c
+        code_src/read_file.c
+        code_src/write_list.c libft/ft_is_space.c libft/ft_is_hex.c)

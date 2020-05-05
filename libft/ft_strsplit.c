@@ -1,80 +1,41 @@
-#include <stdlib.h>
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strsplit.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dtaisha <dtaisha@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2019/09/16 22:37:22 by dtaisha           #+#    #+#             */
+/*   Updated: 2019/09/21 15:12:04 by dtaisha          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-static int		words(char const *str, char c)
+#include "libft.h"
+
+char		**ft_strsplit(char const *s, char c)
 {
-    int i;
-    int words;
+	size_t	symb;
+	size_t	i;
+	size_t	start;
+	char	**str;
 
-    words = 0;
-    i = 0;
-    while (str[i])
-    {
-        while (str[i] == c && str[i] != '\0')
-            i++;
-        if (str[i])
-            words++;
-        while (str[i] != c && str[i] != '\0')
-            i++;
-    }
-    return (words);
+	i = 0;
+	start = 0;
+	if (!s || !(str = (char**)malloc(sizeof(char*) * (ft_cnt_w(s, c) + 1))))
+		return (NULL);
+	while (s[start])
+	{
+		if (s[start] == c)
+			start++;
+		else
+		{
+			symb = ft_cnt_l(s, c, start);
+			if (!(str[i] = ft_strsub(s, start, symb)))
+				return (ft_free_arr(str, i - 1));
+			i++;
+			start = symb + start;
+		}
+	}
+	str[i] = NULL;
+	return (str);
 }
-
-static char		**memory_giver(char const *str, char c)
-{
-    char	**res;
-    int		letters;
-    int		i;
-    int		j;
-
-    if ((res = (char **)malloc(sizeof(char*) * (words(str, c) + 1))) == NULL)
-        return (NULL);
-    i = 0;
-    j = 0;
-    while (str[i])
-    {
-        letters = 0;
-        while (str[i] == c && str[i])
-            i++;
-        while (str[i] != c && str[i] != '\0')
-        {
-            letters++;
-            i++;
-        }
-        if (letters > 0)
-            if ((res[j++] = (char *)malloc(sizeof(char) * letters + 1)) == NULL)
-                return (NULL);
-    }
-    res[j] = 0;
-    return (res);
-}
-
-char			**ft_strsplit(char const *str, char c)
-{
-    char	**res;
-    int		i;
-    int		j;
-    int		str_number;
-    int		size;
-
-    if (str == NULL)
-        return (NULL);
-    size = words(str, c);
-    res = memory_giver(str, c);
-    if (res == NULL)
-        return (NULL);
-    i = 0;
-    str_number = 0;
-    while (str_number < size)
-    {
-        while (str[i] == c && str[i])
-            i++;
-        j = 0;
-        while (str[i] != c && str[i])
-            res[str_number][j++] = str[i++];
-        res[str_number][j] = '\0';
-        str_number++;
-    }
-    return (res);
-}
-
-

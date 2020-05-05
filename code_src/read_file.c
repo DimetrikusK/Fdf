@@ -1,4 +1,4 @@
-#include "fdf.h"
+#include "../headers/fdf.h"
 
 
 int y_height(char *file_name)
@@ -26,16 +26,18 @@ int    x_width(char *file_name)
 
     fd = open(file_name, O_RDONLY, 0);
 	get_next_line(fd, &line);
-	x_width = ft_wdcounter(line, ' ');
+	x_width = ft_cnt_w(line, ' ');
+	free(line);
 	while (get_next_line(fd, &line))
 	{
-		if (x_width != ft_wdcounter(line, ' '))
+		if (x_width != ft_cnt_w(line, ' '))
 		{
 			perror("Разное кол-во элеменов");
 			exit(1);
 		}
+		free(line);
 	}
-    free(line);
+//    free(line);
     close(fd);
     return(x_width);
 }
@@ -64,25 +66,6 @@ void    z_checker(char *line, t_data *data)
     free(nums);
 }
 
-int		ft_isdigit(int c)
-{
-	if (c <= '9' && c >= '0')
-		return (1);
-	else
-		return (0);
-}
-
-int ft_is_a_hex(char c)
-{
-	return (ft_isdigit(c) || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'));
-}
-
-/*
-модель RGB
-p { color: #F00} #rgb
-p { color: #FF0000 }  #rrggbb
- */
-
 int		color_is_valid(char *color)
 {
 	int number;
@@ -90,7 +73,7 @@ int		color_is_valid(char *color)
 	if (number == 2 || number == 4 || number == 6)
 		while (*color)
 		{
-			if (!(ft_is_a_hex((*color))))
+			if (!(ft_is_hex((*color))))
 				return (-1);
 			color++;
 		}

@@ -2,7 +2,7 @@
 // Created by Rusakova Veronika on 04.05.2020.
 //
 
-#include <fdf.h>
+#include "../headers/fdf.h"
 
 t_pixel *next(t_pixel *pixel)
 {
@@ -39,6 +39,7 @@ void write_list(char *file_name, t_pixel *pixel, t_data *data)
 	int fd;
 	char *line;
 	char **numbers;
+	char **tmp;
 	int x;
 	int y;
 
@@ -48,6 +49,7 @@ void write_list(char *file_name, t_pixel *pixel, t_data *data)
 	{
 		x = 0;
 		numbers = ft_strsplit(line, ' ');
+		tmp = numbers;
 		while (*numbers)
 		{
 			pixel->x = x++;
@@ -57,7 +59,7 @@ void write_list(char *file_name, t_pixel *pixel, t_data *data)
 			pixel = (y == (data->y_height) -1 && x == data->x_width) ? NULL : next(pixel);
 			numbers++;
 		}
-		free(*numbers);
+		ft_free_arr(tmp, 19);
 		free(line);
 		y++;
 	}
