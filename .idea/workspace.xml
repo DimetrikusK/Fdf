@@ -12,33 +12,44 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="367643f5-2d17-4ce6-8951-64a866ee9216" name="Default" comment="">
-      <change afterPath="$PROJECT_DIR$/test_map/10-2.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/10-70.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/100-6.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/20-60.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/50-4.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/basictest.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/elem-col.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/elem-fract.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/elem.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/elem2.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/julia.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/pentenegpos.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/plat.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/pnp_flat.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/pylone.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/pyra.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/pyramide.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/t1.fdf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/test_map/t2.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/code_src/connect.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/code_src/draw_line.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/code_src/hooks_and_deals.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/code_src/image_creation.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/code_src/text_menu.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/Makefile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/_README_" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/font.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/font.xcf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/libmlx.a" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/man/man1/mlx.1" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/man/man1/mlx_loop.1" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/man/man1/mlx_new_image.1" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/man/man1/mlx_new_window.1" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/man/man1/mlx_pixel_put.1" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/man/man3/mlx.1" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/man/man3/mlx_loop.1" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/man/man3/mlx_new_image.1" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/man/man3/mlx_new_window.1" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/man/man3/mlx_pixel_put.1" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/mlx.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/mlx_init_loop.m" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/mlx_int.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/mlx_int_str_to_wordtab.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/mlx_new_image.m" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/mlx_new_window.h" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/mlx_new_window.m" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/mlx_rgb.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/mlx_shaders.c" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/minilibx_macos/mlx_xpm.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/a.out" beforeDir="false" afterPath="$PROJECT_DIR$/a.out" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/file_validation.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/file_validation.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/code_src/errors.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/errors.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/main.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/main.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/read_file.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/read_file.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/tear_down.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/tear_down.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/write_list.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/write_list.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/headers/fdf.h" beforeDir="false" afterPath="$PROJECT_DIR$/headers/fdf.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/libft/libft.a" beforeDir="false" afterPath="$PROJECT_DIR$/libft/libft.a" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -48,7 +59,6 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="CMakeBuildProfile:Debug" />
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
@@ -67,75 +77,76 @@
   </component>
   <component name="PropertiesComponent">
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/test_map" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/code_src" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
-    <property name="settings.editor.selected.configurable" value="preferences.42Header" />
+    <property name="settings.editor.selected.configurable" value="preferences.sourceCode" />
   </component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/test_map" />
       <recent name="$PROJECT_DIR$/headers" />
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/test_map" />
       <recent name="$PROJECT_DIR$/code_src" />
       <recent name="$PROJECT_DIR$/libft" />
-      <recent name="$PROJECT_DIR$/libft_N" />
     </key>
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/test_map" />
+      <recent name="$PROJECT_DIR$/code_src" />
       <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/test_map" />
     </key>
   </component>
-  <component name="RunManager" selected="CMake Application.Build All">
+  <component name="RunManager" selected="Makefile.all (1)">
     <configuration name="Build All" type="CMakeRunConfiguration" factoryName="Application" PROGRAM_PARAMS="$PROJECT_DIR$/test_map/42.fdf" WORKING_DIR="file://$PROJECT_DIR$" PASS_PARENT_ENVS_2="true" PROJECT_NAME="Fdf" TARGET_NAME="a.out" CONFIG_NAME="Debug" RUN_TARGET_PROJECT_NAME="Fdf" RUN_TARGET_NAME="a.out">
       <method v="2">
         <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
       </method>
     </configuration>
     <configuration name="all (1)" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
-      <makefile filename="$PROJECT_DIR$/libft/Makefile" target="all" workingDirectory="" arguments="">
-        <envs />
-      </makefile>
-      <method v="2" />
-    </configuration>
-    <configuration name="all (2)" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
-      <makefile filename="$PROJECT_DIR$/libft/Makefile" target="all" workingDirectory="" arguments="">
+      <makefile filename="$PROJECT_DIR$/Makefile" target="all" workingDirectory="" arguments="">
         <envs />
       </makefile>
       <method v="2" />
     </configuration>
     <configuration name="all" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
-      <makefile filename="$PROJECT_DIR$/libft/Makefile" target="all" workingDirectory="" arguments="">
+      <makefile filename="$PROJECT_DIR$/Makefile" target="all" workingDirectory="" arguments="">
         <envs />
       </makefile>
       <method v="2" />
     </configuration>
-    <configuration name="debug (1)" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
-      <makefile filename="$PROJECT_DIR$/Makefile" target="debug" workingDirectory="" arguments="">
+    <configuration name="re (2)" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
+      <makefile filename="$PROJECT_DIR$/Makefile" target="re" workingDirectory="" arguments="">
+        <envs />
+      </makefile>
+      <method v="2" />
+    </configuration>
+    <configuration name="re (3)" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
+      <makefile filename="$PROJECT_DIR$/Makefile" target="re" workingDirectory="" arguments="">
         <envs />
       </makefile>
       <method v="2" />
     </configuration>
     <configuration name="re" type="MAKEFILE_TARGET_RUN_CONFIGURATION" factoryName="Makefile" temporary="true">
-      <makefile filename="$PROJECT_DIR$/libft/Makefile" target="re" workingDirectory="" arguments="">
+      <makefile filename="$PROJECT_DIR$/Makefile" target="re" workingDirectory="" arguments="">
         <envs />
       </makefile>
       <method v="2" />
     </configuration>
     <list>
       <item itemvalue="CMake Application.Build All" />
-      <item itemvalue="Makefile.debug (1)" />
       <item itemvalue="Makefile.re" />
+      <item itemvalue="Makefile.re (2)" />
       <item itemvalue="Makefile.all" />
+      <item itemvalue="Makefile.re (3)" />
       <item itemvalue="Makefile.all (1)" />
-      <item itemvalue="Makefile.all (2)" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Makefile.all (2)" />
         <item itemvalue="Makefile.all (1)" />
+        <item itemvalue="Makefile.re (3)" />
         <item itemvalue="Makefile.all" />
+        <item itemvalue="Makefile.re (2)" />
         <item itemvalue="Makefile.re" />
-        <item itemvalue="Makefile.debug (1)" />
       </list>
     </recent_temporary>
   </component>
@@ -151,7 +162,7 @@
       <updated>1588151551909</updated>
       <workItem from="1588151553262" duration="4913000" />
       <workItem from="1588536685552" duration="40510000" />
-      <workItem from="1588665432550" duration="30004000" />
+      <workItem from="1588665432550" duration="66319000" />
     </task>
     <servers />
   </component>
@@ -179,22 +190,26 @@
       <screen x="0" y="23" width="1440" height="833" />
     </state>
     <state x="551" y="228" key="EnvironmentVariablesDialog/0.23.1440.833@0.23.1440.833" timestamp="1588663873970" />
-    <state width="933" height="211" key="GridCell.Tab.0.bottom" timestamp="1588702024773">
+    <state x="643" y="216" key="FileChooserDialogImpl" timestamp="1589140229592">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state width="933" height="211" key="GridCell.Tab.0.bottom/0.23.1440.833@0.23.1440.833" timestamp="1588702024773" />
-    <state width="933" height="211" key="GridCell.Tab.0.center" timestamp="1588702024772">
+    <state x="643" y="216" key="FileChooserDialogImpl/0.23.1440.833@0.23.1440.833" timestamp="1589140229592" />
+    <state width="948" height="211" key="GridCell.Tab.0.bottom" timestamp="1589140979816">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state width="933" height="211" key="GridCell.Tab.0.center/0.23.1440.833@0.23.1440.833" timestamp="1588702024772" />
-    <state width="933" height="211" key="GridCell.Tab.0.left" timestamp="1588702024772">
+    <state width="948" height="211" key="GridCell.Tab.0.bottom/0.23.1440.833@0.23.1440.833" timestamp="1589140979816" />
+    <state width="948" height="211" key="GridCell.Tab.0.center" timestamp="1589140979815">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state width="933" height="211" key="GridCell.Tab.0.left/0.23.1440.833@0.23.1440.833" timestamp="1588702024772" />
-    <state width="933" height="211" key="GridCell.Tab.0.right" timestamp="1588702024772">
+    <state width="948" height="211" key="GridCell.Tab.0.center/0.23.1440.833@0.23.1440.833" timestamp="1589140979815" />
+    <state width="948" height="211" key="GridCell.Tab.0.left" timestamp="1589140979815">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state width="933" height="211" key="GridCell.Tab.0.right/0.23.1440.833@0.23.1440.833" timestamp="1588702024772" />
+    <state width="948" height="211" key="GridCell.Tab.0.left/0.23.1440.833@0.23.1440.833" timestamp="1589140979815" />
+    <state width="948" height="211" key="GridCell.Tab.0.right" timestamp="1589140979816">
+      <screen x="0" y="23" width="1440" height="833" />
+    </state>
+    <state width="948" height="211" key="GridCell.Tab.0.right/0.23.1440.833@0.23.1440.833" timestamp="1589140979816" />
     <state width="933" height="262" key="GridCell.Tab.1.bottom" timestamp="1588701387564">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
@@ -211,22 +226,22 @@
       <screen x="0" y="23" width="1440" height="833" />
     </state>
     <state width="933" height="262" key="GridCell.Tab.1.right/0.23.1440.833@0.23.1440.833" timestamp="1588701387564" />
-    <state x="443" y="38" key="SettingsEditor" timestamp="1588692829063">
+    <state x="443" y="38" key="SettingsEditor" timestamp="1588802836889">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state x="443" y="38" key="SettingsEditor/0.23.1440.833@0.23.1440.833" timestamp="1588692829063" />
+    <state x="443" y="38" key="SettingsEditor/0.23.1440.833@0.23.1440.833" timestamp="1588802836889" />
     <state x="473" y="288" key="com.intellij.ide.util.TipDialog" timestamp="1588665505249">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
     <state x="473" y="288" key="com.intellij.ide.util.TipDialog/0.23.1440.833@0.23.1440.833" timestamp="1588665505249" />
-    <state x="437" y="179" width="837" height="550" key="find.popup" timestamp="1588691706693">
+    <state x="437" y="179" width="837" height="550" key="find.popup" timestamp="1589140257843">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state x="437" y="179" width="837" height="550" key="find.popup/0.23.1440.833@0.23.1440.833" timestamp="1588691706693" />
-    <state x="379" y="74" key="refactoring.ChangeSignatureDialog" timestamp="1588695254323">
+    <state x="437" y="179" width="837" height="550" key="find.popup/0.23.1440.833@0.23.1440.833" timestamp="1589140257843" />
+    <state x="379" y="74" key="refactoring.ChangeSignatureDialog" timestamp="1589101752031">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
-    <state x="379" y="74" key="refactoring.ChangeSignatureDialog/0.23.1440.833@0.23.1440.833" timestamp="1588695254323" />
+    <state x="379" y="74" key="refactoring.ChangeSignatureDialog/0.23.1440.833@0.23.1440.833" timestamp="1589101752031" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

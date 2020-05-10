@@ -18,12 +18,14 @@ void	error_exit(char *text, int code)
 	exit(code);
 }
 
-void	free_error_exit(char *text, int code, t_pixel *pixel, t_data *data)
+void	free_error_exit(char *text, int code, t_pixel *pixel, t_data *data, t_fdf *fdf)
 {
 	if (pixel)
 		free_list(pixel);
 	if (data)
 		free(data);
+	if (fdf)
+		free(fdf);
 	perror(text);
 	exit(code);
 }
