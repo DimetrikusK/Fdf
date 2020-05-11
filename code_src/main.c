@@ -28,6 +28,8 @@ int     main(int ac, char **av)
 		(!(fdf = (t_fdf*)malloc(sizeof(t_fdf)))))
 			free_error_exit("malloc error", 1, pixel, data, fdf);
 		data->head_pixel = pixel;
+		fdf->head_of_data = data;
+		fdf->head_pixel = pixel;
 		read_file(av[1], data); // тут валидация
 		write_list(av[1], pixel, data); // тут запись в листы
 //		check_struct(pixel, data); // это просто посмотреть что записалось в листы

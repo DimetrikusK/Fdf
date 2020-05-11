@@ -95,5 +95,6 @@ void				ft_free_list(t_list *start);
 int					ft_is_space(char c);
 int					ft_atoi_base(const char *str, int which_base);
 int					ft_is_hex(char c);
+void				ft_swap(int	*a, int *b);
 
 #endif

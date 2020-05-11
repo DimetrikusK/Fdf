@@ -24,3 +24,9 @@ void 	free_list(t_pixel *pixel)
 		pixel = tmp;
 	}
 }
+
+void		clear_image(t_fdf *fdf)
+{
+	ft_bzero(fdf->data_ptr, IMG_SIZE * IMG_SIZE *
+						(fdf->bit / 8));
+}

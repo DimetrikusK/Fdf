@@ -26,7 +26,7 @@ SRC = ft_strncmp.c ft_memalloc.c ft_strcat.c ft_strncpy.c ft_bzero.c \
 	  ft_putstr_fd.c ft_strncat.c ft_free_arr.c ft_cnt_l.c ft_cnt_w.c \
 	  ft_lstnew.c ft_lstdelone.c ft_lstdel.c ft_lstadd.c ft_lstiter.c \
 	  ft_lstmap.c ft_free_list.c get_next_line.c \
-	  ft_is_hex.c ft_atoi_base.c ft_is_space.c
+	  ft_is_hex.c ft_atoi_base.c ft_is_space.c ft_swap.c
 
 FT_O = ft_strncmp.o ft_memalloc.o ft_strcat.o ft_strncpy.o ft_bzero.o \
 	   ft_memccpy.o ft_strchr.o ft_strnequ.o ft_isalnum.o ft_memchr.o \
@@ -41,7 +41,7 @@ FT_O = ft_strncmp.o ft_memalloc.o ft_strcat.o ft_strncpy.o ft_bzero.o \
 	   ft_putstr_fd.o ft_strncat.o ft_free_arr.o ft_cnt_l.o ft_cnt_w.o \
 	   ft_lstnew.o ft_lstdelone.o ft_lstdel.o ft_lstadd.o ft_lstiter.o \
 	   ft_lstmap.o ft_free_list.o get_next_line.o \
-	   ft_is_hex.o ft_atoi_base.o ft_is_space.o
+	   ft_is_hex.o ft_atoi_base.o ft_is_space.o ft_swap.o
 
 INC = libft.h
 

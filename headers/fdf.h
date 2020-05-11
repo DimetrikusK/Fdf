@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/05/10 22:52:55 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/05/11 14:12:14 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,12 +22,18 @@
 # include <math.h>
 #include <stdio.h>
 
-# define WIN_SIZE 1000
-# define IMG_SIZE 500
+# define WIN_SIZE 800
+# define IMG_SIZE 600
 # define SCALE 10
 
 # define ESC 53
+# define ZOY 19
+# define ZOX 18
+# define BACK 29
+# define PARALLEL 31
+//# define ZOY 33
 
+# define ISO 34
 
 //это структурка для параметров пикселя
 typedef struct s_pixel
@@ -73,6 +79,10 @@ typedef struct			s_fdf
 	int                 line;
 	int                 bit;
 	int                 endian;
+	t_pixel			*head_pixel;
+	t_data			*head_of_data;
+	int 			zox_is_active;
+	int 			zoy_is_active;
 
 
 //	double				scale;
@@ -82,13 +92,16 @@ typedef struct			s_fdf
 
 
 void ft_connect(t_fdf *fdf, t_data *name);
-void ft_create_image(t_fdf *fdf, t_pixel *pixel, t_data *data);
+void create_image(t_fdf *fdf, t_pixel *pixel, t_data *data);
 
 void menu(t_fdf *fdf);
 void draw_line(t_fdf *fdf, t_pixel *pixel1, t_pixel *pixel2);
 
-int close_window(void *param);
-int buttons_press(int key, void *param);
+int close_window(t_fdf *fdf);
+int buttons_press(int key, t_fdf *fdf);
+void	projection(t_fdf *fdf, int key);
+void		clear_image(t_fdf *fdf);
+void scale(t_pixel *pixel);
 
 
 void				read_file(char *file_name, t_data *data);

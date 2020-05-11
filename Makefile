@@ -6,7 +6,7 @@
 #   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        #
 #                                                +#+#+#+#+#+   +#+           #
 #   Created: 2020/05/09 19:47:36 by dtaisha           #+#    #+#             #
-#   Updated: 2020/05/10 20:03:06 by dtaisha          ###   ########lyon.fr   #
+#   Updated: 2020/05/10 20:04:40 by dtaisha          ###   ########lyon.fr   #
 #                                                                            #
 # ************************************************************************** #
 
@@ -19,7 +19,7 @@ GRAF_FLAGS = -framework OpenGL -framework AppKit
 SRC_DIRECTORY = ./code_src/
 SRC_FILES = main.c connect.c errors.c file_validation.c hooks_and_deals.c \
 			image_creation.c read_file.c write_list.c tear_down.c \
-			text_menu.c draw_line.c
+			text_menu.c draw_line.c projection.c
 
 SRC = $(addprefix $(SRC_DIRECTORY), $(SRC_FILES))
 
