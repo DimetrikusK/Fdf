@@ -23,7 +23,7 @@ int buttons_press(int key, t_fdf *fdf)
 {
 	if (key == ESC)
 		close_window(fdf);
-	if (key == BACK || key == ZOX || key == ZOY)
+	if (key == BACK || key == ZOX || key == ZOY || key == ISO)
 		projection(fdf, key);
 	return (0);
 }

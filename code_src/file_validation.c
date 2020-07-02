@@ -58,7 +58,7 @@ static int		check_emptynes(char *filename)
 void file_validation(char *filename)
 {
 	if (!check_end(filename))
-		error_exit("end of file isn't correct", 1);
+		error_exit("end of file isn not correct", 1);
 	if (!check_open(filename))
 		error_exit("something wrong with fd", 1);
 	if (!check_emptynes(filename))

@@ -42,8 +42,6 @@ int     main(int ac, char **av)
 //			continue;
 	}
 	else
-	{
-		return (write(1, "usage: fdf file_with_map\n", 25));
-	}
+		return (int) (write(1, "usage: fdf file_with_map\n", 25));
 	return (0);
 }

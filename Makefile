@@ -6,7 +6,7 @@
 #   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        #
 #                                                +#+#+#+#+#+   +#+           #
 #   Created: 2020/05/09 19:47:36 by dtaisha           #+#    #+#             #
-#   Updated: 2020/05/10 20:04:40 by dtaisha          ###   ########lyon.fr   #
+#   Updated: 2020/05/11 19:20:51 by dtaisha          ###   ########lyon.fr   #
 #                                                                            #
 # ************************************************************************** #
 
@@ -19,7 +19,7 @@ GRAF_FLAGS = -framework OpenGL -framework AppKit
 SRC_DIRECTORY = ./code_src/
 SRC_FILES = main.c connect.c errors.c file_validation.c hooks_and_deals.c \
 			image_creation.c read_file.c write_list.c tear_down.c \
-			text_menu.c draw_line.c projection.c
+			text_menu.c draw_line.c projection.c presets.c
 
 SRC = $(addprefix $(SRC_DIRECTORY), $(SRC_FILES))
 
@@ -67,21 +67,21 @@ fclean: clean
 	rm -f $(LIBFT)
 	rm -f $(MINILIBX)
 	rm -f $(NAME)
-	@echo "fdf fclean done)"
+	@echo "fdf fclean done"
 
 re: fclean all
 
-debug: $(NAME)
-
-$(NAME):$(LIBFT) $(MINILIBX) $(OBJ)
-	gcc $(OBJ) -o $(NAME) $(LIBS) $(GRAF_FLAGS)
-	@echo "------------fdf compiled!---------------"
-
-$(OBJ): %.o: %.c $(HEADER)
-	gcc $(FLAGS_DEBUG) -c $< -o $@ $(INCLUDES)
-
-$(LIBFT):
-	make -C $(LIBFT_DIRECTORY)
-
-$(MINILIBX):
-	make -C $(MINILIBX_DIRECTORY)
+#debug: $(NAME)
+#
+#$(NAME):$(LIBFT) $(MINILIBX) $(OBJ)
+#	gcc $(OBJ) -o $(NAME) $(LIBS) $(GRAF_FLAGS)
+#	@echo "------------fdf compiled!---------------"
+#
+#$(OBJ): %.o: %.c $(HEADER)
+#	gcc $(FLAGS_DEBUG) -c $< -o $@ $(INCLUDES)
+#
+#$(LIBFT):
+#	make -C $(LIBFT_DIRECTORY)
+#
+#$(MINILIBX):
+#	make -C $(MINILIBX_DIRECTORY)

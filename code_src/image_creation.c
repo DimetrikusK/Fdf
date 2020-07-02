@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/09 18:11:15 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/05/11 12:26:45 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/06/12 00:20:03 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,20 @@
 static void horizont_lines(t_fdf *fdf, t_data *data, t_pixel *pixel)
 {
 	unsigned int	i;
-
+//	printf("start %f", pixel->x);
 	i = 1;
-
-	while (pixel->next)
+//	int tmp_i = 0;
+	while (pixel)
 	{
+//		printf("%d", tmp_i++);
 		if (i <= (data->x_width -1))
-			draw_line(fdf, pixel, pixel->next);
+			draw_line(fdf, pixel, pixel->next, data);
 		else
 			i = 0;
 		pixel = pixel->next;
 		i++;
 	}
+	printf("\nhorizont ok\n");
 }
 
 static void vertical_lines(t_fdf *fdf, t_data *data, t_pixel *pixel)
@@ -39,7 +41,11 @@ static void vertical_lines(t_fdf *fdf, t_data *data, t_pixel *pixel)
 		pixel_next_line = pixel_next_line->next;
 	while (pixel_next_line)
 	{
-		draw_line(fdf, pixel, pixel_next_line);
+		printf("send to draw\n");
+		printf("setting_center pixel->x = %d \n", pixel->x);
+		printf("setting_center pixel->y = %d \n", pixel->y);
+		printf("setting_center pixel->z = %d \n", pixel->z);
+		draw_line(fdf, pixel, pixel_next_line, data);
 		pixel = pixel->next;
 		pixel_next_line = pixel_next_line->next;
 	}
@@ -47,27 +53,18 @@ static void vertical_lines(t_fdf *fdf, t_data *data, t_pixel *pixel)
 
 void create_image(t_fdf *fdf, t_pixel *pixel, t_data *data)
 {
-//	unsigned int i;
-//	i = 1;
-//	t_pixel *pixel_next_line;
+
 	fdf->line = IMG_SIZE;
 	fdf->bit = 4;
 	fdf->endian = 0;
 	fdf->img_ptr = mlx_new_image(fdf->mlx, IMG_SIZE, IMG_SIZE);
-
-	fdf->data_ptr = (double *)mlx_get_data_addr(fdf->img_ptr, &fdf->bit, &fdf->line, &fdf->endian);
-
-//	//тут я задаю отступы для пикселей
-//	while (pixel)
-//	{
-//		pixel->x *= SCALE;
-//		pixel->y *= SCALE;
-////		fdf->data_ptr[(pixel->x) + (pixel->y) * IMG_SIZE] = pixel->color;
-//		pixel = pixel->next;
-//	}
+	fdf->data_ptr = (int *)mlx_get_data_addr(fdf->img_ptr, &fdf->bit, &fdf->line, &fdf->endian);
 	//прорисовка горизонтальных и вертикальных линий
-	horizont_lines(fdf, data, pixel);
-	vertical_lines(fdf, data, pixel);
 
-	mlx_put_image_to_window(fdf->mlx, fdf->win, fdf->img_ptr, 50, 50);
+	horizont_lines(fdf, data, pixel);
+	printf("\nhorizont_finish\n");
+	vertical_lines(fdf, data, pixel);
+	printf("\nvertical_finish\n");
+
+	mlx_put_image_to_window(fdf->mlx, fdf->win, fdf->img_ptr, 0, 0);
 }

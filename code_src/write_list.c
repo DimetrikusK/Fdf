@@ -19,12 +19,12 @@ void check_struct(t_pixel *pixel, t_data *data)
 {
 	while (pixel)
 	{
-		printf("pixel->x = %f \n", pixel->x);
-		printf("pixel->y = %f \n", pixel->y);
-		printf("pixel->z = %f \n", pixel->z);
+		printf("pixel->x = %d \n", pixel->x);
+		printf("pixel->y = %d \n", pixel->y);
+		printf("pixel->z = %d \n", pixel->z);
 		printf("data->y_height = %d \n", data->y_height);
 		printf("data->x_width = %d \n", data->x_width);
-		printf("pixel->z = %f \n", pixel->z);
+		printf("pixel->z = %d \n", pixel->z);
 		printf("pixel->color = %d \n\n", pixel->color);
 		pixel = pixel->next;
 	}

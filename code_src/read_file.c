@@ -1,5 +1,16 @@
 #include "../headers/fdf.h"
 
+static void find_maximum_z(char *str, t_data *data)
+{
+	int num;
+	num = ft_atoi(str);
+	if (abs (num) > abs (data->z_max))
+	{
+		printf("больше и теперь мах z=%d\n", num);
+		data->z_max = num;
+	}
+}
+
 // тут считаем строки
 int y_height(char *file_name)
 {
@@ -42,7 +53,7 @@ int    x_width(char *file_name)
 	}
 //    free(line);
     close(fd);
-    return(x_width);
+    return (int) (x_width);
 }
 
 // тут проверяется цвет. если цвет валидный то устанавливается влаг в структурку data.color
@@ -58,6 +69,7 @@ void    z_checker(char *line, t_data *data)
     while (nums[i])
     {
     	result_of_colour_validation = has_a_color(nums[i]);
+    	find_maximum_z(nums[i], data);
     	if (result_of_colour_validation == -1)
 		{
     		perror("не валидный цвет");
@@ -65,7 +77,7 @@ void    z_checker(char *line, t_data *data)
 		}
 		else if (result_of_colour_validation == 1 && data->color != -1)
 			data->color = 1;
-    	free(nums[i]);
+		free(nums[i]);
         i++;
     }
     free(nums);
@@ -74,7 +86,7 @@ void    z_checker(char *line, t_data *data)
 int		color_is_valid(char *color)
 {
 	int number;
-	number = ft_strlen(color);
+	number = (int) ft_strlen(color);
 	if (number == 2 || number == 4 || number == 6)
 		while (*color)
 		{
@@ -113,8 +125,9 @@ void		read_file(char *file_name, t_data *data)
     line = NULL;
     data->file_name = file_name; //тут записываю название файла в стуктуру что бы потом использовать в графической части
     data->color = 0;// это флаг для цветов по умолчанию 0 значит цветов в карте нет
-    data->y_height = y_height(file_name);// тут записываю в структурку кол-во строк
-    data->x_width = x_width(file_name);// тут записываю в структурку количество точек в строке
+    data->z_max = 0; // максимальное значение по z - нужно будет для расчета скалирования
+    data->y_height = (unsigned int) y_height(file_name);// тут записываю в структурку кол-во строк
+    data->x_width = (unsigned int) x_width(file_name);// тут записываю в структурку количество точек в строке
 
     i = 0;
 	fd = open(file_name, O_RDONLY, 0);
