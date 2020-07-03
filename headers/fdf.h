@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/06/12 00:15:52 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/03 08:05:25 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ typedef struct s_data
 	unsigned int	y_height;
 	int 			z_max;
 	int     		color;
-	t_pixel			*head_pixel;
+	t_pixel			*h_pixel;
 	char 			*file_name;
 	int				scale;
 	int 			figure_center_x;
@@ -84,8 +84,9 @@ typedef struct			s_fdf
 	int                 line;
 	int                 bit;
 	int                 endian;
-	t_pixel			*head_pixel;
-	t_data			*head_of_data;
+	t_pixel			*h_pixel;
+	t_pixel			*pixel_bak;
+	t_data			*h_data;
 	int 			zox_is_active;
 	int 			zoy_is_active;
 	int 			iso_is_active;
@@ -118,13 +119,15 @@ int					color_is_valid(char *color);
 int					color(char *item, t_data *data);
 void				error_exit(char *text, int code);
 void				file_validation(char *filename);
-void				free_error_exit(char *text, int code, t_pixel *pixel, t_data *data, t_fdf *fdf);
-void 				free_list(t_pixel *pixel);
+void				free_error_exit(char *text, int code, t_fdf *fdf);
+void 				free_pixel(t_pixel *pixel);
 t_pixel 			*next(t_pixel *pixel);
 void				setting_scale(t_data *data);
-void setting_center(t_data *data);
+void setting_center(t_data *data, t_fdf *fdf);
 void centre(t_pixel *pixel, t_data *data);
 void move_centre_to_zero(t_pixel *pixel, t_data *data);
+int		allocation(t_fdf *fdf);
+void 	free_all(t_fdf *fdf);
 
 
 

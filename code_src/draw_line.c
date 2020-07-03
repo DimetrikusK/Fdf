@@ -71,14 +71,14 @@ void draw_line(t_fdf *fdf, t_pixel *pixel1, t_pixel *pixel2, t_data *data)
 
 	near = (t_near *) malloc(sizeof(t_near));
 	near->color = pixel1->color;
-	near->x1 = (int)pixel1->x;
-	near->x2 = (int)pixel2->x;
-	near->y1 = (int)pixel1->y;
-	near->y2 = (int)pixel2->y;
-	printf("send to draw near->x1 = %d \n", near->x1);
-	printf("send to draw near->y1 = %d \n", near->y1);
-	printf("send to draw near->x2 = %d \n", near->x2);
-	printf("send to draw near->y2 = %d \n", near->y2);
+	near->x1 = pixel1->x;
+	near->x2 = pixel2->x;
+	near->y1 = pixel1->y;
+	near->y2 = pixel2->y;
+//	printf("send to draw near->x1 = %d \n", near->x1);
+//	printf("send to draw near->y1 = %d \n", near->y1);
+//	printf("send to draw near->x2 = %d \n", near->x2);
+//	printf("send to draw near->y2 = %d \n", near->y2);
 	draw_pixels(fdf, near, data);
 	free(near);
 }

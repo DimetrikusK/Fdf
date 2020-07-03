@@ -15,10 +15,10 @@ void setting_scale(t_data *data)
 	printf("scale = %d", data->scale);
 }
 
-void setting_center(t_data *data)
+void setting_center(t_data *data, t_fdf *fdf)
 {
 	t_pixel *pixel;
-	pixel = data->head_pixel;
+	pixel = fdf->h_pixel;
 	int image_center = IMG_SIZE / 2;
 	while (pixel)
 	{
@@ -48,8 +48,8 @@ void move_centre_to_zero(t_pixel *pixel, t_data *data)
 	int half_z = data ->z_max / 2;
 	while (pixel)
 	{
-		pixel->x -= half_x;
-		pixel->y -= half_y;
+		pixel->x -= (int) half_x;
+		pixel->y -= (int) half_y;
 		pixel->z -= half_z;
 
 		printf("move_centre_to_zero pixel->x = %d \n", pixel->x);

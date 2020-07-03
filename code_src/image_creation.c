@@ -36,7 +36,7 @@ static void vertical_lines(t_fdf *fdf, t_data *data, t_pixel *pixel)
 	t_pixel *pixel_next_line;
 
 	i = 1;
-	pixel_next_line = data->head_pixel;
+	pixel_next_line = data->h_pixel;
 	while (i++ <= (data->x_width))
 		pixel_next_line = pixel_next_line->next;
 	while (pixel_next_line)

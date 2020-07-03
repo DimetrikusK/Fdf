@@ -19,7 +19,7 @@ GRAF_FLAGS = -framework OpenGL -framework AppKit
 SRC_DIRECTORY = ./code_src/
 SRC_FILES = main.c connect.c errors.c file_validation.c hooks_and_deals.c \
 			image_creation.c read_file.c write_list.c tear_down.c \
-			text_menu.c draw_line.c projection.c presets.c
+			text_menu.c draw_line.c projection.c presets.c allocation.c
 
 SRC = $(addprefix $(SRC_DIRECTORY), $(SRC_FILES))
 

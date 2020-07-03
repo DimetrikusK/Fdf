@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/09 18:07:26 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/06/28 21:53:13 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/03 08:27:59 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,13 +53,14 @@ void ft_connect(t_fdf *fdf, t_data *data) {
 
 	fdf->mlx = mlx_init(); // инициализыция соодинения с графической библиотекой
 	fdf->win = mlx_new_window(fdf->mlx, WIN_SIZE, WIN_SIZE, data->file_name); // соззается окно программы с заданными параметрами (ширина высота итд)
-
-	move_centre_to_zero(data->head_pixel, data); // для удобства вращений координаты фигуры перемещаются так, что бы ее центр оказался в начале координат(левый верхний угол)
+	printf("ping allocation");
+	move_centre_to_zero(fdf->h_pixel, data); // для удобства вращений координаты фигуры перемещаются так, что бы ее центр оказался в начале координат(левый верхний угол)
+	printf("\nping allocation2");
 	setting_scale(data); // вычисляется на сколько можно увеличить координаты, что бы фигура была 1:3 к окну
-	scale(fdf->head_pixel, data); // происходит перезаписывание листов с новыми координатами
-	setting_center(data); // перемещение фигуры из угла в центр окна
-//	centre(fdf->head_pixel, data);
-	create_image(fdf, data->head_pixel, data);// создается имэдж(план подсвеченных пикселей)
+	scale(fdf->h_pixel, data); // происходит перезаписывание листов с новыми координатами
+	setting_center(data, fdf); // перемещение фигуры из угла в центр окна
+//	centre(fdf->h_pixel, data);
+	create_image(fdf, fdf->h_pixel, data);// создается имэдж(план подсвеченных пикселей)
 
 	menu(fdf);
 

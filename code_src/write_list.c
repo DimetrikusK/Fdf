@@ -61,11 +61,12 @@ void write_list(char *file_name, t_pixel *pixel, t_data *data)
 		tmp = numbers;
 		while (*numbers)
 		{
-			pixel->x = x++;
-			pixel->y = y;
+			pixel->x = (int) x++;
+			pixel->y = (int) y;
 			pixel->z = ft_atoi(*numbers);
 			pixel->color = color(*numbers, data);
-			pixel = (y == (data->y_height) -1 && x == data->x_width) ? NULL : next(pixel); // если еще есть точки то создаю еще одну ноду со структурой
+			pixel = (y == (data->y_height) -1 && \
+				x == data->x_width) ? NULL : next(pixel); // если еще есть точки то создаю еще одну ноду со структурой
 			numbers++;
 		}
 		ft_free_arr(tmp, data->y_height);
