@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:26:06 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/03 08:21:10 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/03 08:46:22 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ int     main(int ac, char **av)
 			free_error_exit("malloc error", 1, fdf);
 		read_file(av[1], fdf->h_data); // тут валидация
 		write_list(av[1], fdf->h_pixel, fdf->h_data); // тут запись в листы
-//		check_struct(fdf->h_pixel, fdf->h_data); // это просто посмотреть что записалось в листы
+		check_struct(fdf->h_pixel, fdf->h_data); // это просто посмотреть что записалось в листы
 		ft_connect(fdf, fdf->h_data);// тут начинается графическая магия
 		free_all(fdf);
 		// что бы чекать утечки

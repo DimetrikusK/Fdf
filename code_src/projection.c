@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/11 10:49:55 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/02 21:42:01 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/03 09:57:13 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,9 @@
 int				refresh(t_fdf *fdf, t_pixel *pixel)
 {
 	clear_image(fdf);
+//	(void) *pixel;
 	create_image(fdf, pixel, fdf->h_data);
-	mlx_put_image_to_window(fdf->mlx, fdf->win, fdf->img_ptr, 0, 0);
+//	mlx_put_image_to_window(fdf->mlx, fdf->win, fdf->img_ptr, 0, 0);
 	return (0);
 }
 
@@ -86,9 +87,6 @@ void	projection(t_fdf *fdf, int key)
 			printf("y back ISO %d\n", dot_y);
 			printf("z back ISO %d\n\n", dot_z);
 
-//			*x = (previous_x - previous_y) * cos(0.523599);
-//			*y = -z + (previous_x + previous_y) * sin(0.523599);
-
 			pixel->x = (int) ((dot_x - dot_y) * cos(0.523599));
 			pixel->y = (int) (- dot_z + (dot_x + dot_y) * sin(0.523599));
 			printf("x after ISO %f\n", cos(0.523599));
@@ -104,6 +102,7 @@ void	projection(t_fdf *fdf, int key)
 		}
 //		printf("OK");
 //		check_struct(pixel, fdf->h_data);
+		setting_center(fdf->h_data, fdf);
 		refresh(fdf, fdf->h_pixel);
 //		free_pixel(pixel_tmp_head);
 	}

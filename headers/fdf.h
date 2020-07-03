@@ -128,6 +128,7 @@ void centre(t_pixel *pixel, t_data *data);
 void move_centre_to_zero(t_pixel *pixel, t_data *data);
 int		allocation(t_fdf *fdf);
 void 	free_all(t_fdf *fdf);
+void backup_pixel(t_fdf *fdf);
 
 
 

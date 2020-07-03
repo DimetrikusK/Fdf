@@ -35,7 +35,7 @@ static void  draw_pixels(t_fdf *fdf, t_near *near, t_data *data)
 //	printf("setting_center pixel->y = %f \n", near->y2);
 	if ((near->x2 >= 0) && (near->y2 >= 0) && (near->x2 <= IMG_SIZE) && (near->y2 <= IMG_SIZE))
 	{
-		fdf->data_ptr[coordinate] = (char)near->color;
+		fdf->data_ptr[coordinate] = near->color;
 		printf("valid coordinate %d\n", coordinate);
 
 	}
@@ -45,7 +45,7 @@ static void  draw_pixels(t_fdf *fdf, t_near *near, t_data *data)
 //		coordinate = abs(near->x1) + (abs(near->y1) * IMG_SIZE);
 		if ((near->x1 >= 0) && (near->y2 >= 0) && (near->x2 <= IMG_SIZE) && (near->y2 <= IMG_SIZE))
 		{
-			fdf->data_ptr[coordinate] = (char) near->color;
+			fdf->data_ptr[coordinate] = near->color;
 			printf("valid coordinate cycle %d\n", coordinate);
 
 		}

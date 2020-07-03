@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 19:45:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/03 08:05:25 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/03 10:00:40 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,11 @@ void 	free_pixel(t_pixel *pixel)
 
 void		clear_image(t_fdf *fdf)
 {
-	ft_bzero(fdf->data_ptr, (size_t) (IMG_SIZE * IMG_SIZE *
-									  (fdf->bit / 8)));
+	printf("\n\nPING\n\n");
+	ft_bzero((char *)fdf->data_ptr, (size_t) (IMG_SIZE * IMG_SIZE * (fdf->bit / 8)));
+	printf("\n\nPING\n\n");
+
+//	ft_bzero(fdf->data, fdf->pic->width * fdf->pic->height * (fdf->bits_per_pixel / 8));
 }
 
 void 	free_all(t_fdf *fdf)

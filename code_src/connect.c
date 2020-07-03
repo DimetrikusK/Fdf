@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/09 18:07:26 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/03 08:27:59 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/03 09:48:04 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,12 +53,22 @@ void ft_connect(t_fdf *fdf, t_data *data) {
 
 	fdf->mlx = mlx_init(); // инициализыция соодинения с графической библиотекой
 	fdf->win = mlx_new_window(fdf->mlx, WIN_SIZE, WIN_SIZE, data->file_name); // соззается окно программы с заданными параметрами (ширина высота итд)
-	printf("ping allocation");
+
+	fdf->line = IMG_SIZE;
+	fdf->bit = 32;
+	fdf->endian = 0;
+	fdf->img_ptr = mlx_new_image(fdf->mlx, IMG_SIZE, IMG_SIZE);
+	fdf->data_ptr = (int *)mlx_get_data_addr(fdf->img_ptr, &fdf->bit, &fdf->line, &fdf->endian);
+
 	move_centre_to_zero(fdf->h_pixel, data); // для удобства вращений координаты фигуры перемещаются так, что бы ее центр оказался в начале координат(левый верхний угол)
-	printf("\nping allocation2");
 	setting_scale(data); // вычисляется на сколько можно увеличить координаты, что бы фигура была 1:3 к окну
 	scale(fdf->h_pixel, data); // происходит перезаписывание листов с новыми координатами
 	setting_center(data, fdf); // перемещение фигуры из угла в центр окна
+	backup_pixel(fdf);
+	check_struct(fdf->h_pixel, fdf->h_data); // это просто посмотреть что записалось в листы
+	printf("\n\nРаздеееел\n\n");
+	check_struct(fdf->pixel_bak, fdf->h_data); // это просто посмотреть что записалось в листы
+
 //	centre(fdf->h_pixel, data);
 	create_image(fdf, fdf->h_pixel, data);// создается имэдж(план подсвеченных пикселей)
 

@@ -4,15 +4,6 @@
 
 #include "../headers/fdf.h"
 
-// это создается новая нода листов ты пидор
-t_pixel *next(t_pixel *pixel)
-{
-	t_pixel *tmp;
-	tmp = (t_pixel*)malloc(sizeof(t_pixel));
-	pixel->next = tmp;
-	return tmp;
-}
-
 // show what was written in lists of structures
 //тут чисто для проверки печатать че там в листах
 void check_struct(t_pixel *pixel, t_data *data)
