@@ -6,11 +6,12 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/09 18:11:15 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 11:33:18 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 13:58:58 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../headers/fdf.h"
+
 static void			horizont_lines(t_fdf *fdf, t_data *data, t_pixel *pixel)
 {
 	unsigned int	i;
@@ -50,4 +51,11 @@ void				create_image(t_fdf *fdf, t_pixel *pixel, t_data *data)
 	horizont_lines(fdf, data, pixel);
 	vertical_lines(fdf, data, pixel);
 	mlx_put_image_to_window(fdf->mlx, fdf->win, fdf->img_ptr, 400, 0);
+}
+
+int					refresh(t_fdf *fdf, t_pixel *pixel)
+{
+	clear_image(fdf);
+	create_image(fdf, pixel, fdf->h_data);
+	return (0);
 }

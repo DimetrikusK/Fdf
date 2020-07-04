@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 11:25:33 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 15:51:17 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ int					buttons_press(int key, t_fdf *fdf);
 void				projection(t_fdf *fdf, int key);
 void				clear_image(t_fdf *fdf);
 void 				scale(t_pixel *pixel, t_data *data);
-void				read_file(char *file_name, t_data *data);
+void				read_file(char *file_name, t_data *data, t_fdf *fdf);
 void 				write_list(char *file_name, t_pixel *pixel, t_data *data);
 void				check_struct(t_pixel *pixel, t_data *data);
 int					has_a_color(char *item);

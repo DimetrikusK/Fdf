@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 18:43:50 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/05/05 20:56:27 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 14:27:38 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,11 +58,11 @@ static int		check_emptynes(char *filename)
 void			file_validation(char *filename)
 {
 	if (!check_end(filename))
-		error_exit("end of file isn not correct", 1);
+		error_exit("Error: format of file is not correct\n", 1);
 	if (!check_open(filename))
-		error_exit("something wrong with fd", 1);
+		error_exit("Error: something wrong with fd\n", 1);
 	if (!check_emptynes(filename))
-		error_exit("file is empty", 1);
+		error_exit("Error: file is empty\n", 1);
 }
 
 

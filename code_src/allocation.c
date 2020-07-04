@@ -1,6 +1,14 @@
-//
-// Created by Rusakova Veronika on 02.07.2020.
-//
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   allocation.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2020/07/04 14:02:49 by dtaisha           #+#    #+#             */
+/*   Updated: 2020/07/04 15:46:42 by dtaisha          ###   ########lyon.fr   */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../headers/fdf.h"
 
@@ -14,13 +22,16 @@ int			allocation(t_fdf *fdf)
 		(!(pixel = (t_pixel *) malloc(sizeof(t_pixel)))) ||
 		(!(pixel_bak = (t_pixel *) malloc(sizeof(t_pixel)))))
 	{
-		free_error_exit("malloc error", 1, fdf);
+//		free_error_exit("malloc error", 1, fdf);
 		return (-1);
 	}
+	pixel->next = NULL;
+	pixel_bak->next = NULL;
 	fdf->h_data = data;
 	fdf->h_pixel = pixel;
 	fdf->pixel_bak = pixel_bak;
 	data->h_pixel = pixel;
+	printf("\n%p\n", fdf->pixel_bak);
 	return (0);
 }
 

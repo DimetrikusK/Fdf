@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   read_file.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2020/07/04 14:04:07 by dtaisha           #+#    #+#             */
+/*   Updated: 2020/07/04 15:22:41 by dtaisha          ###   ########lyon.fr   */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../headers/fdf.h"
 
 static void		find_maximum_z(char *str, t_data *data)
@@ -31,7 +43,7 @@ int				y_height(char *file_name)
 }
 
 // тут считаем айтемы в строке и заодно проверяю на то что в каждой строке одинаковое кол-во точек
-int				x_width(char *file_name)
+int				x_width(char *file_name, t_fdf *fdf)
 {
     size_t		x_width;
     int			fd;
@@ -45,8 +57,12 @@ int				x_width(char *file_name)
 	{
 		if (x_width != ft_cnt_w(line, ' '))
 		{
-			perror("Разное кол-во элеменов");
-			exit(1);
+			if (line)
+				free(line);
+			free_error_exit("Wrong number of elements in map", 1, fdf);
+//			exit(1);
+//			(void)fdf;
+//			free_error_exit("Разное кол-во элеменов", 1, fdf);
 		}
 		if (line)
 			free(line);
@@ -116,7 +132,7 @@ int				has_a_color(char *item)
 	return (-1);
 }
 
-void			read_file(char *file_name, t_data *data)
+void			read_file(char *file_name, t_data *data, t_fdf *fdf)
 {
     int			fd;
     char		*line;
@@ -128,7 +144,7 @@ void			read_file(char *file_name, t_data *data)
     data->color = 0;// это флаг для цветов по умолчанию 0 значит цветов в карте нет
     data->z_max = 0; // максимальное значение по z - нужно будет для расчета скалирования
     data->y_height = (unsigned int) y_height(file_name);// тут записываю в структурку кол-во строк
-    data->x_width = (unsigned int) x_width(file_name);// тут записываю в структурку количество точек в строке
+    data->x_width = (unsigned int) x_width(file_name, fdf);// тут записываю в структурку количество точек в строке
 
     i = 0;
 	fd = open(file_name, O_RDONLY, 0);

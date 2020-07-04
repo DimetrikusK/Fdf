@@ -6,27 +6,11 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/11 10:49:55 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 10:59:22 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 14:21:10 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../headers/fdf.h"
-
-int				refresh(t_fdf *fdf, t_pixel *pixel)
-{
-	clear_image(fdf);
-	create_image(fdf, pixel, fdf->h_data);
-	return (0);
-}
-
-static void		swap(int *a, int *b)
-{
-	double		tmp;
-
-	tmp = *a;
-	*a = *b;
-	*b = tmp;
-}
 
 void			projection(t_fdf *fdf, int key)
 {
@@ -39,14 +23,14 @@ void			projection(t_fdf *fdf, int key)
 		fdf->zoy_is_active = 0;
 		while (pixel)
 		{
-			swap(&(pixel->y), &(pixel->z));
+			ft_swap(&(pixel->y), &(pixel->z));
 			pixel = pixel->next;
 		}
 		refresh(fdf, fdf->h_pixel);
 		pixel = fdf->h_pixel;
 		while (pixel)
 		{
-			swap(&(pixel->z), &(pixel->y));
+			ft_swap(&(pixel->z), &(pixel->y));
 			pixel = pixel->next;
 		}
 	}
@@ -57,14 +41,14 @@ void			projection(t_fdf *fdf, int key)
 		pixel = fdf->h_pixel;
 		while (pixel)
 		{
-			swap(&(pixel->z), &(pixel->x));
+			ft_swap(&(pixel->z), &(pixel->x));
 			pixel = pixel->next;
 		}
 		refresh(fdf, fdf->h_pixel);
 		pixel = fdf->h_pixel;
 		while (pixel)
 		{
-			swap(&(pixel->z), &(pixel->x));
+			ft_swap(&(pixel->z), &(pixel->x));
 			pixel = pixel->next;
 		}
 	}
