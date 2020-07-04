@@ -1,7 +1,30 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   read_file.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2020/07/04 14:04:07 by dtaisha           #+#    #+#             */
+/*   Updated: 2020/07/04 15:22:41 by dtaisha          ###   ########lyon.fr   */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../headers/fdf.h"
 
+static void		find_maximum_z(char *str, t_data *data)
+{
+	int			num;
+
+	num = ft_atoi(str);
+	if (abs (num) > abs (data->z_max))
+	{
+		data->z_max = num;
+	}
+}
+
 // тут считаем строки
-int y_height(char *file_name)
+int				y_height(char *file_name)
 {
     char *line;
     int fd;
@@ -20,7 +43,7 @@ int y_height(char *file_name)
 }
 
 // тут считаем айтемы в строке и заодно проверяю на то что в каждой строке одинаковое кол-во точек
-int    x_width(char *file_name)
+int				x_width(char *file_name, t_fdf *fdf)
 {
     size_t		x_width;
     int			fd;
@@ -34,30 +57,34 @@ int    x_width(char *file_name)
 	{
 		if (x_width != ft_cnt_w(line, ' '))
 		{
-			perror("Разное кол-во элеменов");
-			exit(1);
+			if (line)
+				free(line);
+			free_error_exit("Wrong number of elements in map", 1, fdf);
+//			exit(1);
+//			(void)fdf;
+//			free_error_exit("Разное кол-во элеменов", 1, fdf);
 		}
 		if (line)
 			free(line);
 	}
-//    free(line);
     close(fd);
-    return(x_width);
+    return (int) (x_width);
 }
 
 // тут проверяется цвет. если цвет валидный то устанавливается влаг в структурку data.color
 // если хоть раз пришло не валидное значение цвета то устанавливается флаг -1 и цвет будет дефолтным
-void    z_checker(char *line, t_data *data)
+void			z_checker(char *line, t_data *data)
 {
-    char **nums;
-    int i;
-    int	result_of_colour_validation;
+    char		**nums;
+    int			i;
+    int			result_of_colour_validation;
 
     nums = ft_strsplit(line, ' ');
     i = 0;
     while (nums[i])
     {
     	result_of_colour_validation = has_a_color(nums[i]);
+    	find_maximum_z(nums[i], data);
     	if (result_of_colour_validation == -1)
 		{
     		perror("не валидный цвет");
@@ -65,16 +92,17 @@ void    z_checker(char *line, t_data *data)
 		}
 		else if (result_of_colour_validation == 1 && data->color != -1)
 			data->color = 1;
-    	free(nums[i]);
+		free(nums[i]);
         i++;
     }
     free(nums);
 }
 
-int		color_is_valid(char *color)
+int				color_is_valid(char *color)
 {
-	int number;
-	number = ft_strlen(color);
+	int		number;
+
+	number = (int) ft_strlen(color);
 	if (number == 2 || number == 4 || number == 6)
 		while (*color)
 		{
@@ -87,9 +115,10 @@ int		color_is_valid(char *color)
 	return (1);
 }
 
-int		has_a_color(char *item)
+int				has_a_color(char *item)
 {
-	char *color;
+	char		*color;
+
 	if (!(color = ft_strchr(item, ',')))
 		return (0);
 	else
@@ -103,18 +132,19 @@ int		has_a_color(char *item)
 	return (-1);
 }
 
-void		read_file(char *file_name, t_data *data)
+void			read_file(char *file_name, t_data *data, t_fdf *fdf)
 {
-    int fd;
-    char *line;
-    int i;
+    int			fd;
+    char		*line;
+    int			i;
 
     fd = 0;
     line = NULL;
-    data->file_name = file_name; //тут записываю название файла в стуктуру что бы потом использовать в графической части
+	data->file_name = file_name; //тут записываю название файла в стуктуру что бы потом использовать в графической части
     data->color = 0;// это флаг для цветов по умолчанию 0 значит цветов в карте нет
-    data->y_height = y_height(file_name);// тут записываю в структурку кол-во строк
-    data->x_width = x_width(file_name);// тут записываю в структурку количество точек в строке
+    data->z_max = 0; // максимальное значение по z - нужно будет для расчета скалирования
+    data->y_height = (unsigned int) y_height(file_name);// тут записываю в структурку кол-во строк
+    data->x_width = (unsigned int) x_width(file_name, fdf);// тут записываю в структурку количество точек в строке
 
     i = 0;
 	fd = open(file_name, O_RDONLY, 0);
@@ -127,4 +157,3 @@ void		read_file(char *file_name, t_data *data)
     }
     close(fd);
 }
-

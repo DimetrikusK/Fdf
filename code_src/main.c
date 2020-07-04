@@ -6,37 +6,29 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:26:06 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/05/05 20:17:11 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 19:02:21 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../headers/fdf.h"
 
-int     main(int ac, char **av)
+int			main(int ac, char **av)
 {
-    t_pixel *pixel;
-    t_data *data;
+	t_fdf	*fdf;
 
-    pixel = NULL;
-    data = NULL;
+    fdf = NULL;
 	if (ac == 2)
 	{
 		file_validation(av[1]);
-		if (!(data = (t_data *) malloc(sizeof(t_data))) || !(pixel = (t_pixel *) malloc(sizeof(t_pixel))))
-			free_error_exit("malloc error", 1, pixel, data);
-		data->head_pixel = pixel;
-		read_file(av[1], data); // тут валидация
-		write_list(av[1], pixel, data); // тут запись в листы
-		check_struct(pixel, data); // это просто посмотреть что записалось в листы
-
-		free(data);
-		free_list(pixel);
-		// что бы чекать утечки
-//		while (1)
-//			continue;
+		if (!(fdf = (t_fdf*)malloc(sizeof(t_fdf))) || allocation(fdf) != 0)
+			free_error_exit("malloc error", 1, fdf);
+		read_file(av[1], fdf->h_data, fdf); // тут валидация
+		write_list(av[1], fdf->h_pixel, fdf->h_data, fdf); // тут запись в листы
+//		check_struct(fdf->h_pixel, fdf->h_data); // это просто посмотреть что записалось в листы
+		ft_connect(fdf, fdf->h_data);// тут начинается графическая магия
+		free_all(fdf);
 	}
 	else
-	{
-		return (write(1, "usage: fdf file_with_map\n", 25));
-	}
+		return (int) (write(1, "usage: fdf file_with_map\n", 25));
+	return (0);
 }

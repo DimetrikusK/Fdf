@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 18:48:32 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/05/05 20:14:33 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 15:22:14 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,13 @@
 
 void	error_exit(char *text, int code)
 {
-	perror(text);
+	ft_putstr(text);
 	exit(code);
 }
 
-void	free_error_exit(char *text, int code, t_pixel *pixel, t_data *data)
+void	free_error_exit(char *text, int code, t_fdf *fdf)
 {
-	if (pixel)
-		free_list(pixel);
-	if (data)
-		free(data);
-	perror(text);
+	ft_putstr(text);
+	free_all(fdf);
 	exit(code);
 }
