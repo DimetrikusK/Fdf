@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/11 10:49:55 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/03 09:57:13 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 10:59:22 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,24 +15,23 @@
 int				refresh(t_fdf *fdf, t_pixel *pixel)
 {
 	clear_image(fdf);
-//	(void) *pixel;
 	create_image(fdf, pixel, fdf->h_data);
-//	mlx_put_image_to_window(fdf->mlx, fdf->win, fdf->img_ptr, 0, 0);
 	return (0);
 }
 
-static void swap(int *a, int *b)
+static void		swap(int *a, int *b)
 {
-	double tmp;
+	double		tmp;
 
 	tmp = *a;
 	*a = *b;
 	*b = tmp;
 }
 
-void	projection(t_fdf *fdf, int key)
+void			projection(t_fdf *fdf, int key)
 {
-	t_pixel *pixel;
+	t_pixel		*pixel;
+
 	pixel = fdf->h_pixel;
 	if (key == ZOX && fdf->zox_is_active != 1)
 	{
@@ -71,42 +70,25 @@ void	projection(t_fdf *fdf, int key)
 	}
 	else if (key == ISO)
 	{
+		int		dot_x;
+		int		dot_y;
+		int		dot_z;
+
 		fdf->iso_is_active = 1;
 		pixel = fdf->h_pixel;
-//		pixel_tmp = NULL;
-//		int i = 0;
-		int dot_x;
-		int dot_y;
-		int dot_z;
 		while (pixel)
 		{
 			dot_x = pixel->x;
 			dot_y = pixel->y;
 			dot_z = pixel->z;
-			printf("x back ISO %d\n", dot_x);
-			printf("y back ISO %d\n", dot_y);
-			printf("z back ISO %d\n\n", dot_z);
-
 			pixel->x = (int) ((dot_x - dot_y) * cos(0.523599));
 			pixel->y = (int) (- dot_z + (dot_x + dot_y) * sin(0.523599));
-			printf("x after ISO %f\n", cos(0.523599));
-			printf("x after ISO %d\n", pixel->x);
-			printf("y after ISO %d\n", pixel->y);
-			printf("z after ISO %d\n\n", pixel->z);
-			printf("dx %d\n", dot_x - dot_y);
-//			pixel_tmp->next = pixel->next;
 			pixel = pixel->next;
-//			pixel_tmp = pixel_tmp->next;
-//			if(pixel != NULL)
-//				pixel_tmp = next(pixel_tmp);
 		}
-//		printf("OK");
-//		check_struct(pixel, fdf->h_data);
 		setting_center(fdf->h_data, fdf);
 		refresh(fdf, fdf->h_pixel);
-//		free_pixel(pixel_tmp_head);
+		backup_pixel(fdf, 0);
 	}
-
 	else if (key == BACK)
 	{
 		fdf->zox_is_active = 0;
@@ -114,4 +96,3 @@ void	projection(t_fdf *fdf, int key)
 		refresh(fdf, fdf->h_pixel);
 	}
 }
-

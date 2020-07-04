@@ -6,7 +6,7 @@
 
 // show what was written in lists of structures
 //тут чисто для проверки печатать че там в листах
-void check_struct(t_pixel *pixel, t_data *data)
+void		check_struct(t_pixel *pixel, t_data *data)
 {
 	while (pixel)
 	{
@@ -24,7 +24,7 @@ void check_struct(t_pixel *pixel, t_data *data)
 
 // тут я проверяю флаг цвета и если с цветом все было ок то перевожу его в инт
 // иначе впиливаю дефолтный белый
-int		color(char *item, t_data *data)
+int			color(char *item, t_data *data)
 {
 	if (data->color == 1)
 		if ((item = ft_strchr(item, 'x')))
@@ -34,14 +34,14 @@ int		color(char *item, t_data *data)
 
 // write coordinates into lists of structures
 // если сюда дошло значить все валидное и здесь происходит запись в структуры листов
-void write_list(char *file_name, t_pixel *pixel, t_data *data)
+void		write_list(char *file_name, t_pixel *pixel, t_data *data)
 {
-	int fd;
-	char *line;
-	char **numbers;
-	char **tmp;
-	double x;
-	double y;
+	int		fd;
+	char	*line;
+	char	**numbers;
+	char	**tmp;
+	double	x;
+	double	y;
 
 	fd = open(file_name, O_RDONLY, 0);
 	y = 0;

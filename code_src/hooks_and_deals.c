@@ -12,14 +12,13 @@
 
 #include "../headers/fdf.h"
 
-int close_window(t_fdf *fdf)
+int		close_window(t_fdf *fdf)
 {
-	free(fdf);
+	free_all(fdf);
 	exit(0);
-	//тут бы наверно пофришить
 }
 
-int buttons_press(int key, t_fdf *fdf)
+int		buttons_press(int key, t_fdf *fdf)
 {
 	if (key == ESC)
 		close_window(fdf);

@@ -1,18 +1,18 @@
 #include "../headers/fdf.h"
 
-static void find_maximum_z(char *str, t_data *data)
+static void		find_maximum_z(char *str, t_data *data)
 {
-	int num;
+	int			num;
+
 	num = ft_atoi(str);
 	if (abs (num) > abs (data->z_max))
 	{
-		printf("больше и теперь мах z=%d\n", num);
 		data->z_max = num;
 	}
 }
 
 // тут считаем строки
-int y_height(char *file_name)
+int				y_height(char *file_name)
 {
     char *line;
     int fd;
@@ -31,7 +31,7 @@ int y_height(char *file_name)
 }
 
 // тут считаем айтемы в строке и заодно проверяю на то что в каждой строке одинаковое кол-во точек
-int    x_width(char *file_name)
+int				x_width(char *file_name)
 {
     size_t		x_width;
     int			fd;
@@ -51,18 +51,17 @@ int    x_width(char *file_name)
 		if (line)
 			free(line);
 	}
-//    free(line);
     close(fd);
     return (int) (x_width);
 }
 
 // тут проверяется цвет. если цвет валидный то устанавливается влаг в структурку data.color
 // если хоть раз пришло не валидное значение цвета то устанавливается флаг -1 и цвет будет дефолтным
-void    z_checker(char *line, t_data *data)
+void			z_checker(char *line, t_data *data)
 {
-    char **nums;
-    int i;
-    int	result_of_colour_validation;
+    char		**nums;
+    int			i;
+    int			result_of_colour_validation;
 
     nums = ft_strsplit(line, ' ');
     i = 0;
@@ -83,9 +82,10 @@ void    z_checker(char *line, t_data *data)
     free(nums);
 }
 
-int		color_is_valid(char *color)
+int				color_is_valid(char *color)
 {
-	int number;
+	int		number;
+
 	number = (int) ft_strlen(color);
 	if (number == 2 || number == 4 || number == 6)
 		while (*color)
@@ -99,9 +99,10 @@ int		color_is_valid(char *color)
 	return (1);
 }
 
-int		has_a_color(char *item)
+int				has_a_color(char *item)
 {
-	char *color;
+	char		*color;
+
 	if (!(color = ft_strchr(item, ',')))
 		return (0);
 	else
@@ -115,11 +116,11 @@ int		has_a_color(char *item)
 	return (-1);
 }
 
-void		read_file(char *file_name, t_data *data)
+void			read_file(char *file_name, t_data *data)
 {
-    int fd;
-    char *line;
-    int i;
+    int			fd;
+    char		*line;
+    int			i;
 
     fd = 0;
     line = NULL;
@@ -140,4 +141,3 @@ void		read_file(char *file_name, t_data *data)
     }
     close(fd);
 }
-

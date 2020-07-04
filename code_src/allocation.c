@@ -4,11 +4,11 @@
 
 #include "../headers/fdf.h"
 
-int		allocation(t_fdf *fdf)
+int			allocation(t_fdf *fdf)
 {
-	t_data *data;
-	t_pixel *pixel;
-	t_pixel *pixel_bak;
+	t_data		*data;
+	t_pixel		*pixel;
+	t_pixel		*pixel_bak;
 
 	if (!(data = (t_data *) malloc(sizeof(t_data))) ||
 		(!(pixel = (t_pixel *) malloc(sizeof(t_pixel)))) ||
@@ -25,37 +25,40 @@ int		allocation(t_fdf *fdf)
 }
 
 // это создается новая нода листов ты пидор
-t_pixel *next(t_pixel *pixel)
+t_pixel		*next(t_pixel *pixel)
 {
-	t_pixel *tmp;
+	t_pixel		*tmp;
+
 	tmp = (t_pixel*)malloc(sizeof(t_pixel));
 	pixel->next = tmp;
-	return tmp;
+	return (tmp);
 }
 
-void	backup_pixel(t_fdf *fdf)
+void		backup_pixel(t_fdf *fdf, int mode)
 {
-	t_pixel *pixel;
-	t_pixel *pixel_bak;
+	t_pixel		*source;
+	t_pixel		*replica;
 
-	pixel = fdf->h_pixel;
-	pixel_bak = fdf->pixel_bak;
-
-	if (pixel)
+	source = fdf->h_pixel;
+	replica = fdf->pixel_bak;
+	if (mode == 0)
 	{
-		while (pixel)
-		{
-			pixel_bak->x = pixel->x;
-			pixel_bak->y = pixel->y;
-			pixel_bak->z = pixel->z;
-			pixel_bak->color = pixel->color;
-			if (pixel->next)
-				pixel_bak = next(pixel_bak);
-			else
-				pixel_bak->next = NULL;
-			pixel = pixel->next;
-		}
+		source = fdf->pixel_bak;
+		replica = fdf->h_pixel;
 	}
+	if (source)
+		while (source)
+		{
+			replica->x = source->x;
+			replica->y = source->y;
+			replica->z = source->z;
+			replica->color = source->color;
+			if (source->next)
+				replica = next(replica);
+			else
+				replica->next = NULL;
+			source = source->next;
+		}
 	else
 		free_error_exit("Проблема при создании бэкапа", 1, fdf);
 }
