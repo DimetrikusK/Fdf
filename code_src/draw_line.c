@@ -6,13 +6,13 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/10 16:15:14 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/06/12 00:07:12 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 11:32:13 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../headers/fdf.h"
 
-static void		draw_pixels(t_fdf *fdf, t_near *near, t_data *data)
+static void		draw_pixels(t_fdf *fdf, t_near *near)
 {
 	int			error;
 	int			signX;
@@ -46,7 +46,7 @@ static void		draw_pixels(t_fdf *fdf, t_near *near, t_data *data)
 	}
 }
 
-void			draw_line(t_fdf *fdf, t_pixel *pixel1, t_pixel *pixel2, t_data *data)
+void			draw_line(t_fdf *fdf, t_pixel *pixel1, t_pixel *pixel2)
 {
 	t_near		*near;
 
@@ -56,6 +56,6 @@ void			draw_line(t_fdf *fdf, t_pixel *pixel1, t_pixel *pixel2, t_data *data)
 	near->x2 = pixel2->x;
 	near->y1 = pixel1->y;
 	near->y2 = pixel2->y;
-	draw_pixels(fdf, near, data);
+	draw_pixels(fdf, near);
 	free(near);
 }

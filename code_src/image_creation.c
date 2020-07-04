@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/09 18:11:15 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 10:59:22 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 11:33:18 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void			horizont_lines(t_fdf *fdf, t_data *data, t_pixel *pixel)
 	while (pixel)
 	{
 		if (i <= (data->x_width -1))
-			draw_line(fdf, pixel, pixel->next, data);
+			draw_line(fdf, pixel, pixel->next);
 		else
 			i = 0;
 		pixel = pixel->next;
@@ -38,7 +38,7 @@ static void			vertical_lines(t_fdf *fdf, t_data *data, t_pixel *pixel)
 		pixel_next_line = pixel_next_line->next;
 	while (pixel_next_line)
 	{
-		draw_line(fdf, pixel, pixel_next_line, data);
+		draw_line(fdf, pixel, pixel_next_line);
 		pixel = pixel->next;
 		pixel_next_line = pixel_next_line->next;
 	}

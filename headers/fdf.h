@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 11:10:42 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 11:25:33 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,7 @@ void 				ft_connect(t_fdf *fdf, t_data *name);
 void 				create_image(t_fdf *fdf, t_pixel *pixel, t_data *data);
 int					refresh(t_fdf *fdf, t_pixel *pixel);
 void 				menu(t_fdf *fdf);
-void 				draw_line(t_fdf *fdf, t_pixel *pixel1, t_pixel *pixel2, t_data *data);
+void 				draw_line(t_fdf *fdf, t_pixel *pixel1, t_pixel *pixel2);
 int 				close_window(t_fdf *fdf);
 int					buttons_press(int key, t_fdf *fdf);
 void				projection(t_fdf *fdf, int key);
