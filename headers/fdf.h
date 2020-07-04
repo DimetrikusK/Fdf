@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 15:51:17 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 17:15:21 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,7 @@ void				projection(t_fdf *fdf, int key);
 void				clear_image(t_fdf *fdf);
 void 				scale(t_pixel *pixel, t_data *data);
 void				read_file(char *file_name, t_data *data, t_fdf *fdf);
-void 				write_list(char *file_name, t_pixel *pixel, t_data *data);
+void 				write_list(char *file_name, t_pixel *pixel, t_data *data, t_fdf *fdf);
 void				check_struct(t_pixel *pixel, t_data *data);
 int					has_a_color(char *item);
 int					color_is_valid(char *color);
@@ -106,7 +106,7 @@ int					color(char *item, t_data *data);
 void				error_exit(char *text, int code);
 void				file_validation(char *filename);
 void				free_error_exit(char *text, int code, t_fdf *fdf);
-void 				free_pixel(t_pixel *pixel);
+void 				free_pixel(t_pixel **pixel);
 t_pixel 			*next(t_pixel *pixel);
 void				setting_scale(t_data *data);
 void				setting_center(t_data *data, t_fdf *fdf);

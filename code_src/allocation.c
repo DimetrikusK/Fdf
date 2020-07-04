@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:02:49 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 15:46:42 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 17:10:49 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int			allocation(t_fdf *fdf)
 		(!(pixel = (t_pixel *) malloc(sizeof(t_pixel)))) ||
 		(!(pixel_bak = (t_pixel *) malloc(sizeof(t_pixel)))))
 	{
-//		free_error_exit("malloc error", 1, fdf);
+		free_error_exit("malloc error", 1, fdf);
 		return (-1);
 	}
 	pixel->next = NULL;
@@ -64,8 +64,10 @@ void		backup_pixel(t_fdf *fdf, int mode)
 			replica->y = source->y;
 			replica->z = source->z;
 			replica->color = source->color;
-			if (source->next)
+			if (source->next && mode == 1)
 				replica = next(replica);
+			else if (source->next && mode == 0)
+				replica = replica->next;
 			else
 				replica->next = NULL;
 			source = source->next;

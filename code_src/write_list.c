@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:04:36 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 14:04:36 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 17:48:00 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int			color(char *item, t_data *data)
 
 // write coordinates into lists of structures
 // если сюда дошло значить все валидное и здесь происходит запись в структуры листов
-void		write_list(char *file_name, t_pixel *pixel, t_data *data)
+void		write_list(char *file_name, t_pixel *pixel, t_data *data, t_fdf *fdf)
 {
 	int		fd;
 	char	*line;
@@ -56,7 +56,11 @@ void		write_list(char *file_name, t_pixel *pixel, t_data *data)
 	while (get_next_line(fd, &line))
 	{
 		x = 0;
-		numbers = ft_strsplit(line, ' '); // сплитую значения в строке
+		if (!(numbers = ft_strsplit(line, ' '))) // сплитую значения в строке
+		{
+			free(line);
+			free_error_exit("Malloc problem", 1, fdf);
+		}
 		tmp = numbers;
 		while (*numbers)
 		{
@@ -68,7 +72,7 @@ void		write_list(char *file_name, t_pixel *pixel, t_data *data)
 				x == data->x_width) ? NULL : next(pixel); // если еще есть точки то создаю еще одну ноду со структурой
 			numbers++;
 		}
-		ft_free_arr(tmp, data->y_height);
+		ft_free_arr(tmp, data->x_width);
 		free(line);
 		y++;
 	}

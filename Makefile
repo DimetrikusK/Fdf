@@ -6,14 +6,13 @@
 #   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        #
 #                                                +#+#+#+#+#+   +#+           #
 #   Created: 2020/05/09 19:47:36 by dtaisha           #+#    #+#             #
-#   Updated: 2020/05/11 19:20:51 by dtaisha          ###   ########lyon.fr   #
+#   Updated: 2020/07/04 18:41:50 by dtaisha          ###   ########lyon.fr   #
 #                                                                            #
 # ************************************************************************** #
 
 NAME = fdf
 
-FLAGS = -Wall -Wextra -Werror
-FLAGS_DEBUG = -g -Wall -Wextra -Werror
+FLAGS = -g -Wall -Wextra -Werror
 GRAF_FLAGS = -framework OpenGL -framework AppKit
 
 SRC_DIRECTORY = ./code_src/
@@ -70,18 +69,3 @@ fclean: clean
 	@echo "fdf fclean done"
 
 re: fclean all
-
-#debug: $(NAME)
-#
-#$(NAME):$(LIBFT) $(MINILIBX) $(OBJ)
-#	gcc $(OBJ) -o $(NAME) $(LIBS) $(GRAF_FLAGS)
-#	@echo "------------fdf compiled!---------------"
-#
-#$(OBJ): %.o: %.c $(HEADER)
-#	gcc $(FLAGS_DEBUG) -c $< -o $@ $(INCLUDES)
-#
-#$(LIBFT):
-#	make -C $(LIBFT_DIRECTORY)
-#
-#$(MINILIBX):
-#	make -C $(MINILIBX_DIRECTORY)

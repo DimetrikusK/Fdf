@@ -48,6 +48,7 @@ static int		check_emptynes(char *filename)
 		close(fd);
 		return (0);
 	}
+	free(line);
 	while (get_next_line(fd, &line))
 		if (line)
 			free(line);
