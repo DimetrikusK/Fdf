@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../headers/fdf.h"
+#include "fdf.h"
 void	scale(t_pixel *pixel, t_data *data)
 {
 	while (pixel)

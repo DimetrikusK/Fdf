@@ -6,7 +6,7 @@
 #   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        #
 #                                                +#+#+#+#+#+   +#+           #
 #   Created: 2020/05/09 19:47:36 by dtaisha           #+#    #+#             #
-#   Updated: 2020/07/04 18:41:50 by dtaisha          ###   ########lyon.fr   #
+#   Updated: 2020/07/04 18:42:10 by dtaisha          ###   ########lyon.fr   #
 #                                                                            #
 # ************************************************************************** #
 
@@ -25,7 +25,7 @@ SRC = $(addprefix $(SRC_DIRECTORY), $(SRC_FILES))
 OBJ = $(SRC:.c=.o)
 
 HEADER_DIRECTORY = ./headers/
-HEADER_FILES = fdf.h
+HEADER_FILE = fdf.h
 
 HEADER = $(addprefix $(HEADER_DIRECTORY), $(HEADER_FILES))
 

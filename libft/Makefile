@@ -6,7 +6,7 @@
 #   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        #
 #                                                +#+#+#+#+#+   +#+           #
 #   Created: 2020/05/05 11:42:06 by dtaisha           #+#    #+#             #
-#   Updated: 2020/05/05 11:42:06 by dtaisha          ###   ########lyon.fr   #
+#   Updated: 2020/07/05 10:59:27 by dtaisha          ###   ########lyon.fr   #
 #                                                                            #
 # ************************************************************************** #
 
@@ -28,22 +28,11 @@ SRC = ft_strncmp.c ft_memalloc.c ft_strcat.c ft_strncpy.c ft_bzero.c \
 	  ft_lstmap.c ft_free_list.c get_next_line.c \
 	  ft_is_hex.c ft_atoi_base.c ft_is_space.c ft_swap.c
 
-FT_O = ft_strncmp.o ft_memalloc.o ft_strcat.o ft_strncpy.o ft_bzero.o \
-	   ft_memccpy.o ft_strchr.o ft_strnequ.o ft_isalnum.o ft_memchr.o \
-	   ft_strclr.o ft_strnew.o ft_isalpha.o ft_memcmp.o ft_strcmp.o \
-	   ft_strnstr.o ft_isascii.o ft_memcpy.o ft_strcpy.o ft_strrchr.o \
-	   ft_isdigit.o ft_memdel.o ft_strdel.o ft_strsplit.o ft_isprint.o \
-	   ft_memmove.o ft_strdup.o ft_strstr.o ft_itoa.o ft_memset.o ft_strequ.o \
-	   ft_strsub.o ft_putchar.o ft_striter.o ft_strtrim.o ft_putchar_fd.o \
-	   ft_striteri.o ft_tolower.o ft_putendl.o ft_strjoin.o ft_toupper.o \
-	   ft_putendl_fd.o ft_strlcat.o ft_putnbr.o ft_strlen.o ft_atoi.o \
-	   ft_putnbr_fd.o ft_strmap.o ft_putstr.o ft_strmapi.o \
-	   ft_putstr_fd.o ft_strncat.o ft_free_arr.o ft_cnt_l.o ft_cnt_w.o \
-	   ft_lstnew.o ft_lstdelone.o ft_lstdel.o ft_lstadd.o ft_lstiter.o \
-	   ft_lstmap.o ft_free_list.o get_next_line.o \
-	   ft_is_hex.o ft_atoi_base.o ft_is_space.o ft_swap.o
+FT_O = $(SRC:.c=.o)
 
 INC = libft.h
+
+.PHONY: all, clean, fclean, re
 
 all: $(NAME)
 

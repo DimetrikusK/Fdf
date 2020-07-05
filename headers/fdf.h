@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 17:15:21 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 17:48:00 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,9 +82,6 @@ typedef struct		s_fdf
 	t_pixel			*h_pixel;
 	t_pixel			*pixel_bak;
 	t_data			*h_data;
-	int 			zox_is_active;
-	int 			zoy_is_active;
-	int 			iso_is_active;
 }					t_fdf;
 
 void 				ft_connect(t_fdf *fdf, t_data *name);
