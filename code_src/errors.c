@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../headers/fdf.h"
+#include "fdf.h"
 
 void	error_exit(char *text, int code)
 {

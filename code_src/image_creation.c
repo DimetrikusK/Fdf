@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../headers/fdf.h"
+#include "fdf.h"
 
 static void			horizont_lines(t_fdf *fdf, t_data *data, t_pixel *pixel)
 {

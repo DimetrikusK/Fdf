@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../headers/fdf.h"
+#include "fdf.h"
 
 void			projection(t_fdf *fdf, int key)
 {

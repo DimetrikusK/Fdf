@@ -6,11 +6,11 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 19:45:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 17:24:04 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/04 19:23:54 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../headers/fdf.h"
+#include "fdf.h"
 
 void			free_pixel(t_pixel **pixel)
 {

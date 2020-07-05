@@ -6,11 +6,11 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:04:07 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 15:22:41 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/05 11:12:07 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../headers/fdf.h"
+#include "fdf.h"
 
 static void		find_maximum_z(char *str, t_data *data)
 {
@@ -87,7 +87,7 @@ void			z_checker(char *line, t_data *data)
     	find_maximum_z(nums[i], data);
     	if (result_of_colour_validation == -1)
 		{
-    		perror("не валидный цвет");
+    		ft_putstr("не валидный цвет");
     		data->color = -1;
 		}
 		else if (result_of_colour_validation == 1 && data->color != -1)

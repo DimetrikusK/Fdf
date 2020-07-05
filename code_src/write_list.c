@@ -6,11 +6,11 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:04:36 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 17:48:00 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/05 11:12:07 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../headers/fdf.h"
+#include "fdf.h"
 
 // show what was written in lists of structures
 //тут чисто для проверки печатать че там в листах

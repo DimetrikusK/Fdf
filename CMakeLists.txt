@@ -3,9 +3,10 @@ project(Fdf C)
 
 set(CMAKE_C_STANDARD 11)
 
-include_directories(/test_map)
-include_directories(/libft)
-include_directories(/minilibx_macos)
+include_directories(test_map/)
+include_directories(headers/)
+include_directories(libft/)
+include_directories(minilibx_macos/)
 
 add_executable(a.out
         libft/ft_strchr.c
@@ -52,8 +53,6 @@ add_executable(a.out
         minilibx_macos/mlx_shaders.c
         minilibx_macos/mlx_xpm.c
 #        minilibx_macos/libmlx.a
-
-
         code_src/main.c
         libft/ft_atoi_base.c
         code_src/read_file.c

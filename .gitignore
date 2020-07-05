@@ -5,3 +5,4 @@ a.out
 .DS_Store
 *.bak
 a.out.dSYM/
+workspace.xml
