@@ -31,7 +31,14 @@
 # define ZOY 19
 # define ISO 20
 # define BACK 29
+# define COLOR 49
 # define PARALLEL 31
+
+
+# define GREEN 0x00FF00
+# define PINK 0xFF1493
+# define BLUE 0x4682B4
+# define WHITE 0xFFFFFF
 
 //это структурка для параметров пикселя
 typedef struct		s_pixel
@@ -82,6 +89,7 @@ typedef struct		s_fdf
 	t_pixel			*h_pixel;
 	t_pixel			*pixel_bak;
 	t_data			*h_data;
+	int 			color_flag;
 }					t_fdf;
 
 void 				ft_connect(t_fdf *fdf, t_data *name);
@@ -111,5 +119,6 @@ void				move_centre_to_zero(t_pixel *pixel, t_data *data);
 int					allocation(t_fdf *fdf);
 void				free_all(t_fdf *fdf);
 void				backup_pixel(t_fdf *fdf, int mode);
-
+void                colorize(t_fdf *fdf);
+void        		colorize_aka_map(t_fdf *fdf);
 #endif

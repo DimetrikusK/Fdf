@@ -87,7 +87,7 @@ void			z_checker(char *line, t_data *data)
     	find_maximum_z(nums[i], data);
     	if (result_of_colour_validation == -1)
 		{
-    		ft_putstr("не валидный цвет");
+    		ft_putstr("невалидный цвет");
     		data->color = -1;
 		}
 		else if (result_of_colour_validation == 1 && data->color != -1)

@@ -24,5 +24,7 @@ int		buttons_press(int key, t_fdf *fdf)
 		close_window(fdf);
 	if (key == BACK || key == ZOX || key == ZOY || key == ISO)
 		projection(fdf, key);
+    if (key == COLOR)
+        colorize(fdf);
 	return (0);
 }
