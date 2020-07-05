@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/11 10:49:55 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 14:21:10 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/05 11:58:37 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,27 +17,19 @@ void			projection(t_fdf *fdf, int key)
 	t_pixel		*pixel;
 
 	pixel = fdf->h_pixel;
-	if (key == ZOX && fdf->zox_is_active != 1)
+	if (key == ZOX)
 	{
-		fdf->zox_is_active = 1;
-		fdf->zoy_is_active = 0;
+		backup_pixel(fdf, 0);
 		while (pixel)
 		{
 			ft_swap(&(pixel->y), &(pixel->z));
 			pixel = pixel->next;
 		}
 		refresh(fdf, fdf->h_pixel);
-		pixel = fdf->h_pixel;
-		while (pixel)
-		{
-			ft_swap(&(pixel->z), &(pixel->y));
-			pixel = pixel->next;
-		}
 	}
-	else if (key == ZOY && fdf->zoy_is_active != 1)
+	else if (key == ZOY)
 	{
-		fdf->zox_is_active = 0;
-		fdf->zoy_is_active = 1;
+		backup_pixel(fdf, 0);
 		pixel = fdf->h_pixel;
 		while (pixel)
 		{
@@ -45,12 +37,6 @@ void			projection(t_fdf *fdf, int key)
 			pixel = pixel->next;
 		}
 		refresh(fdf, fdf->h_pixel);
-		pixel = fdf->h_pixel;
-		while (pixel)
-		{
-			ft_swap(&(pixel->z), &(pixel->x));
-			pixel = pixel->next;
-		}
 	}
 	else if (key == ISO)
 	{
@@ -58,7 +44,7 @@ void			projection(t_fdf *fdf, int key)
 		int		dot_y;
 		int		dot_z;
 
-		fdf->iso_is_active = 1;
+		backup_pixel(fdf, 0);
 		pixel = fdf->h_pixel;
 		while (pixel)
 		{
@@ -71,12 +57,10 @@ void			projection(t_fdf *fdf, int key)
 		}
 		setting_center(fdf->h_data, fdf);
 		refresh(fdf, fdf->h_pixel);
-		backup_pixel(fdf, 0);
 	}
 	else if (key == BACK)
 	{
-		fdf->zox_is_active = 0;
-		fdf->zoy_is_active = 0;
+		backup_pixel(fdf, 0);
 		refresh(fdf, fdf->h_pixel);
 	}
 }
