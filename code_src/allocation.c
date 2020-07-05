@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:02:49 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 17:10:49 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/05 19:51:15 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ int			allocation(t_fdf *fdf)
 	fdf->h_pixel = pixel;
 	fdf->pixel_bak = pixel_bak;
 	data->h_pixel = pixel;
-	printf("\n%p\n", fdf->pixel_bak);
 	return (0);
 }
 
