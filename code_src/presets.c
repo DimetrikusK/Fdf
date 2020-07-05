@@ -6,11 +6,31 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:03:41 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/04 14:03:41 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/05 20:49:32 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "fdf.h"
+
+void	presets(t_fdf *fdf)
+{
+	move_centre_to_zero(fdf->h_pixel, fdf->h_data); // для удобства вращений координаты фигуры перемещаются так, что бы ее центр оказался в начале координат(левый верхний угол)
+	setting_scale(fdf->h_data); // вычисляется на сколько можно увеличить координаты, что бы фигура была 1:3 к окну
+	scale(fdf->h_pixel, fdf->h_data); // происходит перезаписывание листов с новыми координатами
+	setting_center(fdf->h_data, fdf); // перемещение фигуры из угла в центр окна
+}
+
+void	scale(t_pixel *pixel, t_data *data)
+{
+	while (pixel)
+	{
+		pixel->x *= data->scale;
+		pixel->y *= data->scale;
+		pixel->z *= data->scale;
+		pixel = pixel->next;
+	}
+	printf("finish scale\n");
+}
 
 // тут я считаю на сколько домножать координаты что бы изображение было ровно на половинку экрана
 void				setting_scale(t_data *data)

@@ -6,22 +6,11 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/09 18:07:26 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/05 19:50:18 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/05 21:29:55 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "fdf.h"
-void	scale(t_pixel *pixel, t_data *data)
-{
-	while (pixel)
-	{
-		pixel->x *= data->scale;
-		pixel->y *= data->scale;
-		pixel->z *= data->scale;
-		pixel = pixel->next;
-	}
-	printf("finish scale\n");
-}
 
 void	ft_connect(t_fdf *fdf, t_data *data)
 {
@@ -33,11 +22,7 @@ void	ft_connect(t_fdf *fdf, t_data *data)
 	fdf->endian = 0;
 	fdf->img_ptr = mlx_new_image(fdf->mlx, IMG_SIZE, IMG_SIZE);
 	fdf->data_ptr = (int *)mlx_get_data_addr(fdf->img_ptr, &fdf->bit, &fdf->line, &fdf->endian);
-
-	move_centre_to_zero(fdf->h_pixel, data); // для удобства вращений координаты фигуры перемещаются так, что бы ее центр оказался в начале координат(левый верхний угол)
-	setting_scale(data); // вычисляется на сколько можно увеличить координаты, что бы фигура была 1:3 к окну
-	scale(fdf->h_pixel, data); // происходит перезаписывание листов с новыми координатами
-	setting_center(data, fdf); // перемещение фигуры из угла в центр окна
+	presets(fdf);
 	backup_pixel(fdf, 1);
 	create_image(fdf, fdf->h_pixel, data);// создается имэдж(план подсвеченных пикселей)
 	menu(fdf);
