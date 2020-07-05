@@ -6,31 +6,29 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/11 10:49:55 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/05 21:05:34 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/05 21:15:29 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "fdf.h"
 static void 	zox(t_fdf *fdf, t_pixel *pixel)
 {
-	backup_pixel(fdf, 0);
 	while (pixel)
 	{
 		ft_swap(&(pixel->y), &(pixel->z));
 		pixel = pixel->next;
 	}
-	refresh(fdf, fdf->h_pixel);
+	(void)fdf;
 }
 
 static void 	zoy(t_fdf *fdf, t_pixel *pixel)
 {
-	backup_pixel(fdf, 0);
 	while (pixel)
 	{
 		ft_swap(&(pixel->z), &(pixel->x));
 		pixel = pixel->next;
 	}
-	refresh(fdf, fdf->h_pixel);
+	(void)fdf;
 }
 
 static void		iso(t_fdf *fdf, t_pixel *pixel)
@@ -39,7 +37,6 @@ static void		iso(t_fdf *fdf, t_pixel *pixel)
 	int		dot_y;
 	int		dot_z;
 
-	backup_pixel(fdf, 0);
 	while (pixel)
 	{
 		dot_x = pixel->x;
@@ -50,7 +47,6 @@ static void		iso(t_fdf *fdf, t_pixel *pixel)
 		pixel = pixel->next;
 	}
 	setting_center(fdf->h_data, fdf);
-	refresh(fdf, fdf->h_pixel);
 }
 
 void			projection(t_fdf *fdf, int key)
@@ -58,6 +54,7 @@ void			projection(t_fdf *fdf, int key)
 	t_pixel		*pixel;
 
 	pixel = fdf->h_pixel;
+	backup_pixel(fdf, 0);
 	if (key == ZOX)
 		zox(fdf, pixel);
 	else if (key == ZOY)
@@ -65,8 +62,6 @@ void			projection(t_fdf *fdf, int key)
 	else if (key == ISO)
 		iso(fdf, pixel);
 	else if (key == BACK)
-	{
 		backup_pixel(fdf, 0);
-		refresh(fdf, fdf->h_pixel);
-	}
+	refresh(fdf, fdf->h_pixel);
 }
