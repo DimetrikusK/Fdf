@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/11 10:49:55 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/05 21:43:12 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/06 10:38:38 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static void 	zoy(t_pixel *pixel)
 	}
 }
 
-static void		iso(t_fdf *fdf, t_pixel *pixel)
+static void		iso(t_pixel *pixel)
 {
 	int		dot_x;
 	int		dot_y;
@@ -44,7 +44,6 @@ static void		iso(t_fdf *fdf, t_pixel *pixel)
 		pixel->y = (int) (- dot_z + (dot_x + dot_y) * sin(0.523599));
 		pixel = pixel->next;
 	}
-	setting_center(fdf->h_data, fdf);
 }
 
 void			projection(t_fdf *fdf, int key)
@@ -53,13 +52,18 @@ void			projection(t_fdf *fdf, int key)
 
 	pixel = fdf->h_pixel;
 	backup_pixel(fdf, 0);
+	presets(fdf, 3);
 	if (key == ZOX)
 		zox(pixel);
 	else if (key == ZOY)
 		zoy(pixel);
 	else if (key == ISO)
-		iso(fdf, pixel);
+		iso(pixel);
 	else if (key == BACK)
+	{
 		backup_pixel(fdf, 0);
+		presets(fdf, 3);
+	}
+	setting_center(fdf->h_data, fdf);
 	refresh(fdf, fdf->h_pixel);
 }

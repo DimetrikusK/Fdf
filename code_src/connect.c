@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/09 18:07:26 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/05 21:43:12 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/06 10:18:18 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,8 +22,8 @@ void	ft_connect(t_fdf *fdf, t_data *data)
 	fdf->endian = 0;
 	fdf->img_ptr = mlx_new_image(fdf->mlx, IMG_SIZE, IMG_SIZE);
 	fdf->data_ptr = (int *)mlx_get_data_addr(fdf->img_ptr, &fdf->bit, &fdf->line, &fdf->endian);
-	presets(fdf);
 	backup_pixel(fdf, 1);
+	presets(fdf, 4);
 	create_image(fdf, fdf->h_pixel, data);// создается имэдж(план подсвеченных пикселей)
 	menu(fdf);
 	mlx_hook(fdf->win, 2, 0, buttons_press, fdf); // в цикле слушаются нажатия клавиш

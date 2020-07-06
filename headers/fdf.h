@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/06 09:05:28 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/06 10:09:54 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,5 +118,5 @@ int					allocation(t_fdf *fdf);
 void				free_all(t_fdf *fdf);
 void				backup_pixel(t_fdf *fdf, int mode);
 void                colorize(t_fdf *fdf);
-void				presets(t_fdf *fdf);
+void				presets(t_fdf *fdf, int mode);
 #endif
