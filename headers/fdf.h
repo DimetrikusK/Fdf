@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/05 19:54:36 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/06 09:05:28 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@
 # include <math.h>
 # include <stdio.h>
 
-# define WIN_X 1200
-# define WIN_Y 800
-# define IMG_SIZE 800
+# define WIN_X 1300
+# define WIN_Y 900
+# define IMG_SIZE 900
 
 # define ESC 53
 # define ZOX 18
@@ -32,8 +32,6 @@
 # define ISO 20
 # define BACK 29
 # define COLOR 49
-# define PARALLEL 31
-
 
 # define GREEN 0x00FF00
 # define PINK 0xFF1493

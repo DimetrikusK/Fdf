@@ -12,14 +12,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="367643f5-2d17-4ce6-8951-64a866ee9216" name="Default" comment="">
+      <change afterPath="$PROJECT_DIR$/test_map/fleitochka.fdf" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/code_src/allocation.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/allocation.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/connect.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/connect.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/code_src/hooks_and_deals.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/hooks_and_deals.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/presets.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/presets.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/projection.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/projection.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/fdf" beforeDir="false" afterPath="$PROJECT_DIR$/fdf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/fdf" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/headers/fdf.h" beforeDir="false" afterPath="$PROJECT_DIR$/headers/fdf.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/libft/libft.a" beforeDir="false" afterPath="$PROJECT_DIR$/libft/libft.a" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/minilibx_macos/libmlx.a" beforeDir="false" afterPath="$PROJECT_DIR$/minilibx_macos/libmlx.a" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/minilibx_macos/libmlx.a" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/todo.txt" beforeDir="false" afterPath="$PROJECT_DIR$/todo.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,23 +56,23 @@
   <component name="PropertiesComponent">
     <property name="ASKED_ADD_EXTERNAL_FILES" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$/code_src" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
     <property name="settings.editor.selected.configurable" value="dynamic.analysis.tools.valgrind" />
   </component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/test_map" />
+      <recent name="$PROJECT_DIR$/code_src" />
+      <recent name="$PROJECT_DIR$" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/headers" />
       <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/test_map" />
       <recent name="$PROJECT_DIR$/code_src" />
       <recent name="$PROJECT_DIR$/libft" />
-    </key>
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/code_src" />
-      <recent name="$PROJECT_DIR$" />
-      <recent name="$PROJECT_DIR$/test_map" />
     </key>
   </component>
   <component name="RunManager" selected="Custom Build Application.c_fdf">
@@ -192,10 +195,11 @@
     </state>
     <state x="190" y="74" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.23.1440.833@0.23.1440.833" timestamp="1589214765909" />
     <state x="190" y="77" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.23.1440.877@0.23.1440.877" timestamp="1593937164029" />
-    <state x="498" y="232" key="#com.intellij.fileTypes.FileTypeChooser" timestamp="1589189830656">
-      <screen x="0" y="23" width="1440" height="833" />
+    <state x="498" y="243" key="#com.intellij.fileTypes.FileTypeChooser" timestamp="1594009707977">
+      <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state x="498" y="232" key="#com.intellij.fileTypes.FileTypeChooser/0.23.1440.833@0.23.1440.833" timestamp="1589189830656" />
+    <state x="498" y="243" key="#com.intellij.fileTypes.FileTypeChooser/0.23.1440.877@0.23.1440.877" timestamp="1594009707977" />
     <state x="446" y="148" key="#com.intellij.tools.ToolEditorDialog" timestamp="1589214742811">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
@@ -208,10 +212,11 @@
       <screen x="0" y="23" width="1440" height="833" />
     </state>
     <state x="551" y="228" key="EnvironmentVariablesDialog/0.23.1440.833@0.23.1440.833" timestamp="1588663873970" />
-    <state x="643" y="216" key="FileChooserDialogImpl" timestamp="1589140229592">
-      <screen x="0" y="23" width="1440" height="833" />
+    <state x="643" y="226" key="FileChooserDialogImpl" timestamp="1594012946802">
+      <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state x="643" y="216" key="FileChooserDialogImpl/0.23.1440.833@0.23.1440.833" timestamp="1589140229592" />
+    <state x="643" y="226" key="FileChooserDialogImpl/0.23.1440.877@0.23.1440.877" timestamp="1594012946802" />
     <state width="1012" height="210" key="GridCell.Tab.0.bottom" timestamp="1593972384949">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
@@ -270,12 +275,12 @@
       <screen x="0" y="23" width="1440" height="833" />
     </state>
     <state x="614" y="126" key="com.intellij.tools.ToolSelectDialog.dimensionServiceKey/0.23.1440.833@0.23.1440.833" timestamp="1589214744656" />
-    <state x="437" y="187" width="837" height="580" key="find.popup" timestamp="1593969453378">
+    <state x="437" y="187" width="837" height="580" key="find.popup" timestamp="1594012969162">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state x="437" y="168" width="837" height="596" key="find.popup/0.0.1440.900@0.0.1440.900" timestamp="1591530785600" />
     <state x="437" y="179" width="837" height="550" key="find.popup/0.23.1440.833@0.23.1440.833" timestamp="1589184420336" />
-    <state x="437" y="187" width="837" height="580" key="find.popup/0.23.1440.877@0.23.1440.877" timestamp="1593969453378" />
+    <state x="437" y="187" width="837" height="580" key="find.popup/0.23.1440.877@0.23.1440.877" timestamp="1594012969162" />
     <state x="379" y="74" key="refactoring.ChangeSignatureDialog" timestamp="1589101752031">
       <screen x="0" y="23" width="1440" height="833" />
     </state>

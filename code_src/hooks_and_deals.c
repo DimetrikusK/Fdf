@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/09 18:13:10 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/05 19:51:15 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/06 09:10:33 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,9 @@ int		buttons_press(int key, t_fdf *fdf)
 {
 	if (key == ESC)
 		close_window(fdf);
-	if (key == BACK || key == ZOX || key == ZOY || key == ISO)
+	else if (key == BACK || key == ZOX || key == ZOY || key == ISO)
 		projection(fdf, key);
-    if (key == COLOR)
+	else if (key == COLOR)
         colorize(fdf);
 	return (0);
 }
