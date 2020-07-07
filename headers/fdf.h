@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/06 10:09:54 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/07 10:47:25 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,13 @@
 # define ZOX 18
 # define ZOY 19
 # define ISO 20
-# define BACK 29
+# define PARALLEL 29
 # define COLOR 49
+
+# define LEFT 123
+# define RIGHT 124
+# define UP 125
+# define DOWN 126
 
 # define GREEN 0x00FF00
 # define PINK 0xFF1493

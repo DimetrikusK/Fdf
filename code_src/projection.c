@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/11 10:49:55 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/06 10:38:38 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/07 10:53:45 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,11 +59,12 @@ void			projection(t_fdf *fdf, int key)
 		zoy(pixel);
 	else if (key == ISO)
 		iso(pixel);
-	else if (key == BACK)
+	else if (key == PARALLEL)
 	{
 		backup_pixel(fdf, 0);
 		presets(fdf, 3);
 	}
 	setting_center(fdf->h_data, fdf);
 	refresh(fdf, fdf->h_pixel);
+	check_struct(fdf->h_pixel, fdf->h_data);
 }

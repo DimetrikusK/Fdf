@@ -12,17 +12,33 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="367643f5-2d17-4ce6-8951-64a866ee9216" name="Default" comment="">
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/10-2.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/10-70.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/100-6.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/20-60.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/42.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/50-4.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/basictest.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/elem.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/fleitochka.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/mars.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/pentenegpos.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/plat.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/pnp_flat.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/pylone.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/pyra.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/pyramide.fdf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/test_maps_from_intra/t2.fdf" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/allocation.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/allocation.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/connect.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/connect.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/errors.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/errors.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/code_src/hooks_and_deals.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/hooks_and_deals.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/presets.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/presets.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/projection.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/projection.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/read_file.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/read_file.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/code_src/text_menu.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/text_menu.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/fdf" beforeDir="false" afterPath="$PROJECT_DIR$/fdf" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/headers/fdf.h" beforeDir="false" afterPath="$PROJECT_DIR$/headers/fdf.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/libft/libft.a" beforeDir="false" afterPath="$PROJECT_DIR$/libft/libft.a" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/minilibx_macos/libmlx.a" beforeDir="false" afterPath="$PROJECT_DIR$/minilibx_macos/libmlx.a" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/todo.txt" beforeDir="false" afterPath="$PROJECT_DIR$/todo.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,23 +72,24 @@
   <component name="PropertiesComponent">
     <property name="ASKED_ADD_EXTERNAL_FILES" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
-    <property name="last_opened_file_path" value="$PROJECT_DIR$" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/test_maps_from_intra" />
     <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
     <property name="nodejs_npm_path_reset_for_default_project" value="true" />
     <property name="settings.editor.selected.configurable" value="dynamic.analysis.tools.valgrind" />
   </component>
   <component name="RecentsManager">
-    <key name="CopyFile.RECENT_KEYS">
-      <recent name="$PROJECT_DIR$/test_map" />
-      <recent name="$PROJECT_DIR$/code_src" />
-      <recent name="$PROJECT_DIR$" />
-    </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/headers" />
       <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/test_map" />
       <recent name="$PROJECT_DIR$/code_src" />
       <recent name="$PROJECT_DIR$/libft" />
+    </key>
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/test_maps_from_intra" />
+      <recent name="$PROJECT_DIR$" />
+      <recent name="$PROJECT_DIR$/test_map" />
+      <recent name="$PROJECT_DIR$/code_src" />
     </key>
   </component>
   <component name="RunManager" selected="Custom Build Application.c_fdf">
@@ -159,6 +176,7 @@
       <workItem from="1593712418420" duration="7948000" />
       <workItem from="1593754604702" duration="6268000" />
       <workItem from="1593844294114" duration="30410000" />
+      <workItem from="1594099551083" duration="9241000" />
     </task>
     <servers />
   </component>
@@ -170,7 +188,9 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="COLUMN_ORDER" />
+            </State>
           </value>
         </entry>
       </map>
@@ -217,70 +237,70 @@
     </state>
     <state x="643" y="216" key="FileChooserDialogImpl/0.23.1440.833@0.23.1440.833" timestamp="1589140229592" />
     <state x="643" y="226" key="FileChooserDialogImpl/0.23.1440.877@0.23.1440.877" timestamp="1594012946802" />
-    <state width="1012" height="210" key="GridCell.Tab.0.bottom" timestamp="1593972384949">
+    <state width="1329" height="262" key="GridCell.Tab.0.bottom" timestamp="1594023209635">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state width="1398" height="210" key="GridCell.Tab.0.bottom/0.0.1440.900@0.0.1440.900" timestamp="1591530817316" />
     <state width="1189" height="262" key="GridCell.Tab.0.bottom/0.23.1440.833@0.23.1440.833" timestamp="1589222690739" />
-    <state width="1012" height="210" key="GridCell.Tab.0.bottom/0.23.1440.877@0.23.1440.877" timestamp="1593972384949" />
-    <state width="1012" height="210" key="GridCell.Tab.0.center" timestamp="1593972384948">
+    <state width="1329" height="262" key="GridCell.Tab.0.bottom/0.23.1440.877@0.23.1440.877" timestamp="1594023209635" />
+    <state width="1329" height="262" key="GridCell.Tab.0.center" timestamp="1594023209634">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state width="1398" height="210" key="GridCell.Tab.0.center/0.0.1440.900@0.0.1440.900" timestamp="1591530817315" />
     <state width="1189" height="262" key="GridCell.Tab.0.center/0.23.1440.833@0.23.1440.833" timestamp="1589222690739" />
-    <state width="1012" height="210" key="GridCell.Tab.0.center/0.23.1440.877@0.23.1440.877" timestamp="1593972384948" />
-    <state width="1012" height="210" key="GridCell.Tab.0.left" timestamp="1593972384948">
+    <state width="1329" height="262" key="GridCell.Tab.0.center/0.23.1440.877@0.23.1440.877" timestamp="1594023209634" />
+    <state width="1329" height="262" key="GridCell.Tab.0.left" timestamp="1594023209634">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state width="1398" height="210" key="GridCell.Tab.0.left/0.0.1440.900@0.0.1440.900" timestamp="1591530817315" />
     <state width="1189" height="262" key="GridCell.Tab.0.left/0.23.1440.833@0.23.1440.833" timestamp="1589222690739" />
-    <state width="1012" height="210" key="GridCell.Tab.0.left/0.23.1440.877@0.23.1440.877" timestamp="1593972384948" />
-    <state width="1012" height="210" key="GridCell.Tab.0.right" timestamp="1593972384949">
+    <state width="1329" height="262" key="GridCell.Tab.0.left/0.23.1440.877@0.23.1440.877" timestamp="1594023209634" />
+    <state width="1329" height="262" key="GridCell.Tab.0.right" timestamp="1594023209634">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state width="1398" height="210" key="GridCell.Tab.0.right/0.0.1440.900@0.0.1440.900" timestamp="1591530817316" />
     <state width="1189" height="262" key="GridCell.Tab.0.right/0.23.1440.833@0.23.1440.833" timestamp="1589222690739" />
-    <state width="1012" height="210" key="GridCell.Tab.0.right/0.23.1440.877@0.23.1440.877" timestamp="1593972384949" />
-    <state width="1329" height="210" key="GridCell.Tab.1.bottom" timestamp="1593878269902">
+    <state width="1329" height="262" key="GridCell.Tab.0.right/0.23.1440.877@0.23.1440.877" timestamp="1594023209634" />
+    <state width="1329" height="262" key="GridCell.Tab.1.bottom" timestamp="1594023209636">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state width="1189" height="262" key="GridCell.Tab.1.bottom/0.23.1440.833@0.23.1440.833" timestamp="1589222690741" />
-    <state width="1329" height="210" key="GridCell.Tab.1.bottom/0.23.1440.877@0.23.1440.877" timestamp="1593878269902" />
-    <state width="1329" height="210" key="GridCell.Tab.1.center" timestamp="1593878269901">
+    <state width="1329" height="262" key="GridCell.Tab.1.bottom/0.23.1440.877@0.23.1440.877" timestamp="1594023209636" />
+    <state width="1329" height="262" key="GridCell.Tab.1.center" timestamp="1594023209635">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state width="1189" height="262" key="GridCell.Tab.1.center/0.23.1440.833@0.23.1440.833" timestamp="1589222690740" />
-    <state width="1329" height="210" key="GridCell.Tab.1.center/0.23.1440.877@0.23.1440.877" timestamp="1593878269901" />
-    <state width="1329" height="210" key="GridCell.Tab.1.left" timestamp="1593878269901">
+    <state width="1329" height="262" key="GridCell.Tab.1.center/0.23.1440.877@0.23.1440.877" timestamp="1594023209635" />
+    <state width="1329" height="262" key="GridCell.Tab.1.left" timestamp="1594023209635">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state width="1189" height="262" key="GridCell.Tab.1.left/0.23.1440.833@0.23.1440.833" timestamp="1589222690740" />
-    <state width="1329" height="210" key="GridCell.Tab.1.left/0.23.1440.877@0.23.1440.877" timestamp="1593878269901" />
-    <state width="1329" height="210" key="GridCell.Tab.1.right" timestamp="1593878269902">
+    <state width="1329" height="262" key="GridCell.Tab.1.left/0.23.1440.877@0.23.1440.877" timestamp="1594023209635" />
+    <state width="1329" height="262" key="GridCell.Tab.1.right" timestamp="1594023209636">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state width="1189" height="262" key="GridCell.Tab.1.right/0.23.1440.833@0.23.1440.833" timestamp="1589222690740" />
-    <state width="1329" height="210" key="GridCell.Tab.1.right/0.23.1440.877@0.23.1440.877" timestamp="1593878269902" />
+    <state width="1329" height="262" key="GridCell.Tab.1.right/0.23.1440.877@0.23.1440.877" timestamp="1594023209636" />
     <state x="222" y="23" key="SettingsEditor" timestamp="1593877516095">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state x="222" y="23" key="SettingsEditor/0.23.1440.833@0.23.1440.833" timestamp="1589215982162" />
     <state x="222" y="23" key="SettingsEditor/0.23.1440.877@0.23.1440.877" timestamp="1593877516095" />
-    <state x="473" y="302" key="com.intellij.ide.util.TipDialog" timestamp="1593844294269">
+    <state x="473" y="302" key="com.intellij.ide.util.TipDialog" timestamp="1594099567556">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state x="473" y="288" key="com.intellij.ide.util.TipDialog/0.23.1440.833@0.23.1440.833" timestamp="1589222858948" />
-    <state x="473" y="302" key="com.intellij.ide.util.TipDialog/0.23.1440.877@0.23.1440.877" timestamp="1593844294269" />
+    <state x="473" y="302" key="com.intellij.ide.util.TipDialog/0.23.1440.877@0.23.1440.877" timestamp="1594099567556" />
     <state x="614" y="126" key="com.intellij.tools.ToolSelectDialog.dimensionServiceKey" timestamp="1589214744656">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
     <state x="614" y="126" key="com.intellij.tools.ToolSelectDialog.dimensionServiceKey/0.23.1440.833@0.23.1440.833" timestamp="1589214744656" />
-    <state x="437" y="187" width="837" height="580" key="find.popup" timestamp="1594020440487">
+    <state x="437" y="187" width="837" height="580" key="find.popup" timestamp="1594107951964">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state x="437" y="168" width="837" height="596" key="find.popup/0.0.1440.900@0.0.1440.900" timestamp="1591530785600" />
     <state x="437" y="179" width="837" height="550" key="find.popup/0.23.1440.833@0.23.1440.833" timestamp="1589184420336" />
-    <state x="437" y="187" width="837" height="580" key="find.popup/0.23.1440.877@0.23.1440.877" timestamp="1594020440487" />
+    <state x="437" y="187" width="837" height="580" key="find.popup/0.23.1440.877@0.23.1440.877" timestamp="1594107951964" />
     <state x="379" y="74" key="refactoring.ChangeSignatureDialog" timestamp="1589101752031">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
