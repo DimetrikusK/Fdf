@@ -6,18 +6,20 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/10 16:15:14 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/05 19:50:18 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/08 10:47:23 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "fdf.h"
 
+// cut lines
 static void		draw_pixels(t_fdf *fdf, t_near *near)
 {
 	int			error;
 	int			signX;
 	int			signY;
 	int			coordinate;
+	int 		error2;
 
 	near->dx = abs(near->x2 - near->x1);
 	near->dy = abs(near->y2 - near->y1);
@@ -32,7 +34,7 @@ static void		draw_pixels(t_fdf *fdf, t_near *near)
 		coordinate = near->x1 + (near->y1 * IMG_SIZE);
 		if ((near->x1 >= 0) && (near->y2 >= 0) && (near->x2 <= IMG_SIZE) && (near->y2 <= IMG_SIZE))
 			fdf->data_ptr[coordinate] = near->color;
-		const int error2 = error * 2;
+		error2 = error * 2;
 		if(error2 > -near->dy)
 		{
 			error -= near->dy;
@@ -50,12 +52,17 @@ void			draw_line(t_fdf *fdf, t_pixel *pixel1, t_pixel *pixel2)
 {
 	t_near		*near;
 
-	near = (t_near *) malloc(sizeof(t_near));
+	if (!(near = (t_near *) malloc(sizeof(t_near))))
+	{
+		free(near);
+		free_error_exit("Malloc error\n", 1, fdf);
+	}
 	near->color = pixel1->color;
 	near->x1 = pixel1->x;
 	near->x2 = pixel2->x;
 	near->y1 = pixel1->y;
 	near->y2 = pixel2->y;
 	draw_pixels(fdf, near);
-	free(near);
+	if (near)
+		free(near);
 }

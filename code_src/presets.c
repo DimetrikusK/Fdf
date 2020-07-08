@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:03:41 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/06 10:32:42 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/08 08:17:39 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,14 +44,14 @@ void	scale(t_pixel *pixel, t_data *data)
 // тут я считаю на сколько домножать координаты что бы изображение было ровно на половинку экрана
 void				setting_scale(t_data *data)
 {
-	if (data->y_height > data->x_width)
+	if (data->y_max > data->x_max)
 	{
-		if (IMG_SIZE / data->y_height != 3)
-			data->scale = (int) (IMG_SIZE / 3.0 / data->y_height);
+		if (IMG_SIZE / data->y_max != 3)
+			data->scale = (int) (IMG_SIZE / 3.0 / data->y_max);
 	}
 	else
-		if (IMG_SIZE / data->x_width != 3)
-			data->scale = (int) (IMG_SIZE / 3.0 / data->x_width);
+		if (IMG_SIZE / data->x_max != 3)
+			data->scale = (int) (IMG_SIZE / 3.0 / data->x_max);
 }
 
 void				setting_center(t_data *data, t_fdf *fdf)
@@ -71,15 +71,15 @@ void				setting_center(t_data *data, t_fdf *fdf)
 		pixel = pixel->next;
 	}
 	img_center = (IMG_SIZE * (IMG_SIZE / 4)) + (IMG_SIZE / 4);
-	fig_center = (IMG_SIZE * ((data->y_height * data->scale) / 4)) +
-			((data->x_width * data->scale) / 4);
+	fig_center = (IMG_SIZE * ((data->y_max * data->scale) / 4)) +
+			((data->x_max * data->scale) / 4);
 	data->delta = img_center - fig_center;
 }
 
 void				move_centre_to_zero(t_pixel *pixel, t_data *data)
 {
-	unsigned int	half_x = data ->x_width / 2;
-	unsigned int	half_y = data ->y_height / 2;
+	unsigned int	half_x = data ->x_max / 2;
+	unsigned int	half_y = data ->y_max / 2;
 	int				half_z;
 
 	half_z = data ->z_max / 2;

@@ -56,4 +56,4 @@ add_executable(a.out
         code_src/main.c
         libft/ft_atoi_base.c
         code_src/read_file.c
-        code_src/write_list.c libft/ft_is_space.c libft/ft_is_hex.c code_src/file_validation.c code_src/errors.c code_src/tear_down.c code_src/connect.c code_src/image_creation.c code_src/hooks_and_deals.c code_src/draw_line.c code_src/projection.c libft/ft_swap.c code_src/presets.c code_src/allocation.c code_src/color.c)
+        code_src/write_list.c libft/ft_is_space.c libft/ft_is_hex.c code_src/file_validation.c code_src/errors.c code_src/tear_down.c code_src/connect.c code_src/image_creation.c code_src/hooks_and_deals.c code_src/draw_line.c code_src/projection.c libft/ft_swap.c code_src/presets.c code_src/allocation.c code_src/color.c code_src/counters.c)

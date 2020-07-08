@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:02:49 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/06 10:09:31 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/08 10:34:46 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int			allocation(t_fdf *fdf)
 		(!(pixel = (t_pixel *) malloc(sizeof(t_pixel)))) ||
 		(!(pixel_bak = (t_pixel *) malloc(sizeof(t_pixel)))))
 	{
-		free_error_exit("malloc error", 1, fdf);
+		free_error_exit("malloc error\n", 1, fdf);
 		return (-1);
 	}
 	pixel->next = NULL;
@@ -44,6 +44,7 @@ t_pixel		*next(t_pixel *pixel)
 	return (tmp);
 }
 
+// cut lines
 void		backup_pixel(t_fdf *fdf, int mode)
 {
 	t_pixel		*source;
@@ -72,5 +73,5 @@ void		backup_pixel(t_fdf *fdf, int mode)
 			source = source->next;
 		}
 	else
-		free_error_exit("Проблема при создании бэкапа", 1, fdf);
+		free_error_exit("Backup creation error\n", 1, fdf);
 }

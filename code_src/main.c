@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:26:06 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/05 19:50:18 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/08 10:03:58 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ int			main(int ac, char **av)
 	{
 		file_validation(av[1]);
 		if (!(fdf = (t_fdf*)malloc(sizeof(t_fdf))) || allocation(fdf) != 0)
-			free_error_exit("malloc error", 1, fdf);
+			free_error_exit("malloc error\n", 1, fdf);
 		read_file(av[1], fdf->h_data, fdf); // тут валидация
-		write_list(av[1], fdf->h_pixel, fdf->h_data, fdf); // тут запись в листы
+		write_list(fdf->h_pixel, fdf->h_data, fdf); // тут запись в листы
 //		check_struct(fdf->h_pixel, fdf->h_data); // это просто посмотреть что записалось в листы
 		ft_connect(fdf, fdf->h_data);// тут начинается графическая магия
 		free_all(fdf);

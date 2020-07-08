@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/07 10:47:25 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/08 10:32:47 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,14 +57,16 @@ typedef struct		s_pixel
 // типо кол-ва строк столбцов. флаг цвета. имя карты
 typedef struct		s_data
 {
-	unsigned int	x_width;
-	unsigned int	y_height;
+	unsigned int	x_max;
+	unsigned int	y_max;
 	int 			z_max;
 	int     		color;
 	t_pixel			*h_pixel;
 	char 			*file_name;
 	int				scale;
+	int 			fd;
 	unsigned int 	delta;
+	char 			*line;
 }           		t_data;
 
 // для отрисовки линий. пришлось извернуться так как в функцию можно передавать только 4 аргумента
@@ -106,7 +108,7 @@ void				projection(t_fdf *fdf, int key);
 void				clear_image(t_fdf *fdf);
 void 				scale(t_pixel *pixel, t_data *data);
 void				read_file(char *file_name, t_data *data, t_fdf *fdf);
-void 				write_list(char *file_name, t_pixel *pixel, t_data *data, t_fdf *fdf);
+void 				write_list(t_pixel *pixel, t_data *data, t_fdf *fdf);
 void				check_struct(t_pixel *pixel, t_data *data);
 int					has_a_color(char *item);
 int					color_is_valid(char *color);
@@ -124,4 +126,7 @@ void				free_all(t_fdf *fdf);
 void				backup_pixel(t_fdf *fdf, int mode);
 void                colorize(t_fdf *fdf);
 void				presets(t_fdf *fdf, int mode);
+int					count_x_items(char *file_name, t_fdf *fdf);
+int					count_y_items(char *file_name);
+void				ft_free(void *item);
 #endif
