@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/09 09:54:08 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/09 09:54:22 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,6 +95,15 @@ typedef struct		s_fdf
 	t_data			*h_data;
 	int 			color_flag;
 }					t_fdf;
+
+typedef struct 		s_draw_line_var
+{
+	int			error;
+	int			signX;
+	int			signY;
+	int			coordinate;
+	int 		error2;
+}					t_draw_line_var;
 
 void 				ft_connect(t_fdf *fdf, t_data *name);
 void 				create_image(t_fdf *fdf, t_pixel *pixel, t_data *data);

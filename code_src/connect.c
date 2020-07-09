@@ -16,7 +16,6 @@ void	ft_connect(t_fdf *fdf, t_data *data)
 {
 	fdf->mlx = mlx_init(); // инициализыция соодинения с графической библиотекой
 	fdf->win = mlx_new_window(fdf->mlx, WIN_X, WIN_Y, data->file_name); // соззается окно программы с заданными параметрами (ширина высота итд)
-
 	fdf->line = IMG_SIZE;
 	fdf->bit = 32;
 	fdf->endian = 0;

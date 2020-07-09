@@ -12,22 +12,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="367643f5-2d17-4ce6-8951-64a866ee9216" name="Default" comment="">
+      <change afterPath="$PROJECT_DIR$/checklist.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/allocation.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/allocation.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/code_src/color.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/color.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/code_src/connect.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/connect.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/counters.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/counters.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/draw_line.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/draw_line.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/file_validation.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/file_validation.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/hooks_and_deals.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/hooks_and_deals.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/main.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/main.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/read_file.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/read_file.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/tear_down.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/tear_down.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/write_list.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/write_list.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/fdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/fdf" beforeDir="false" afterPath="$PROJECT_DIR$/fdf" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/headers/fdf.h" beforeDir="false" afterPath="$PROJECT_DIR$/headers/fdf.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/libft/ft_free_arr.c" beforeDir="false" afterPath="$PROJECT_DIR$/libft/ft_free_arr.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/libft/libft.a" beforeDir="false" afterPath="$PROJECT_DIR$/libft/libft.a" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/minilibx_macos/libmlx.a" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/todo.txt" beforeDir="false" afterPath="$PROJECT_DIR$/todo.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/minilibx_macos/libmlx.a" beforeDir="false" afterPath="$PROJECT_DIR$/minilibx_macos/libmlx.a" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -165,7 +160,7 @@
       <workItem from="1593712418420" duration="7948000" />
       <workItem from="1593754604702" duration="6268000" />
       <workItem from="1593844294114" duration="30410000" />
-      <workItem from="1594099551083" duration="28926000" />
+      <workItem from="1594099551083" duration="31793000" />
     </task>
     <servers />
   </component>

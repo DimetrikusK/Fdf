@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:02:49 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/08 10:47:23 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/09 08:38:58 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,14 @@ t_pixel		*next(t_pixel *pixel)
 	return (tmp);
 }
 
-// cut lines
+static void		copying(t_pixel *source, t_pixel *replica)
+{
+	replica->x = source->x;
+	replica->y = source->y;
+	replica->z = source->z;
+	replica->color = source->color;
+}
+
 void		backup_pixel(t_fdf *fdf, int mode)
 {
 	t_pixel		*source;
@@ -60,10 +67,7 @@ void		backup_pixel(t_fdf *fdf, int mode)
 	if (source)
 		while (source)
 		{
-			replica->x = source->x;
-			replica->y = source->y;
-			replica->z = source->z;
-			replica->color = source->color;
+			copying(source, replica);
 			if (source->next && mode == 1)
 				replica = next(replica);
 			else if (source->next && mode == 0)

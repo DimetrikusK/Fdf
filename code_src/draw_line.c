@@ -6,46 +6,58 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/10 16:15:14 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/09 07:42:15 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/09 08:38:58 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "fdf.h"
 
-// cut lines
-static void		draw_pixels(t_fdf *fdf, t_near *near)
+static t_draw_line_var * draw_line_presets(t_near *near, t_fdf *fdf)
 {
-	int			error;
-	int			signX;
-	int			signY;
-	int			coordinate;
-	int 		error2;
+	t_draw_line_var		*var;
 
+	if (!(var = (t_draw_line_var*)malloc(sizeof(t_draw_line_var)))) //free ok
+	{
+		ft_free(var);//allocated
+		ft_free(near);//allocated
+		free_error_exit("malloc error\n", 1, fdf);
+	}
 	near->dx = abs(near->x2 - near->x1);
 	near->dy = abs(near->y2 - near->y1);
-	signX = near->x1 < near->x2 ? 1 : -1;
-	signY = near->y1 < near->y2 ? 1 : -1;
-	error = near->dx - near->dy;
-	coordinate = near->x2 + ((near->y2) * IMG_SIZE);
-	if ((near->x2 >= 0) && (near->y2 >= 0) && (near->x2 <= IMG_SIZE) && (near->y2 <= IMG_SIZE))
-		fdf->data_ptr[coordinate] = near->color;
+	var->signX = near->x1 < near->x2 ? 1 : -1;
+	var->signY = near->y1 < near->y2 ? 1 : -1;
+	var->error = near->dx - near->dy;
+	var->coordinate = near->x2 + ((near->y2) * IMG_SIZE);
+	return (var);
+}
+
+static void		draw_pixels(t_fdf *fdf, t_near *near)
+{
+	t_draw_line_var *var;
+
+	var = draw_line_presets(near, fdf);
+	if ((near->x2 >= 0) && (near->y2 >= 0) && (near->x2 <= IMG_SIZE)
+											&& (near->y2 <= IMG_SIZE))
+		fdf->data_ptr[var->coordinate] = near->color;
 	while((near->x1 != near->x2) || (near->y1 != near->y2))
 	{
-		coordinate = near->x1 + (near->y1 * IMG_SIZE);
-		if ((near->x1 >= 0) && (near->y2 >= 0) && (near->x2 <= IMG_SIZE) && (near->y2 <= IMG_SIZE))
-			fdf->data_ptr[coordinate] = near->color;
-		error2 = error * 2;
-		if(error2 > -near->dy)
+		var->coordinate = near->x1 + (near->y1 * IMG_SIZE);
+		if ((near->x1 >= 0) && (near->y2 >= 0) && (near->x2 <= IMG_SIZE)
+												&& (near->y2 <= IMG_SIZE))
+			fdf->data_ptr[var->coordinate] = near->color;
+		var->error2 = var->error * 2;
+		if(var->error2 > -near->dy)
 		{
-			error -= near->dy;
-			near->x1 += signX;
+			var->error -= near->dy;
+			near->x1 += var->signX;
 		}
-		if(error2 < near->dx)
+		if(var->error2 < near->dx)
 		{
-			error += near->dx;
-			near->y1 += signY;
+			var->error += near->dx;
+			near->y1 += var->signY;
 		}
 	}
+	ft_free(var);
 }
 
 void			draw_line(t_fdf *fdf, t_pixel *pixel1, t_pixel *pixel2)

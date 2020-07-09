@@ -12,7 +12,6 @@
 
 #include "fdf.h"
 
-
 // тут считаем строки
 int				count_y_items(char *file_name)
 {
