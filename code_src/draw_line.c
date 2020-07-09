@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/10 16:15:14 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/08 10:47:23 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/09 07:42:15 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,9 +52,9 @@ void			draw_line(t_fdf *fdf, t_pixel *pixel1, t_pixel *pixel2)
 {
 	t_near		*near;
 
-	if (!(near = (t_near *) malloc(sizeof(t_near))))
+	if (!(near = (t_near *) malloc(sizeof(t_near)))) //free ok
 	{
-		free(near);
+		ft_free(near);//allocated
 		free_error_exit("Malloc error\n", 1, fdf);
 	}
 	near->color = pixel1->color;
@@ -63,6 +63,5 @@ void			draw_line(t_fdf *fdf, t_pixel *pixel1, t_pixel *pixel2)
 	near->y1 = pixel1->y;
 	near->y2 = pixel2->y;
 	draw_pixels(fdf, near);
-	if (near)
-		free(near);
+	ft_free(near);//allocated
 }

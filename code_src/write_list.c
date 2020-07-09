@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:04:36 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/08 10:34:46 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/09 09:47:37 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static void pixel_coord(double x, double y, t_pixel *pixel, char *numbers)
 }
 // write coordinates into lists of structures
 // если сюда дошло значить все валидное и здесь происходит запись в структуры листов
-void		write_list(t_pixel *pixel, t_data *data, t_fdf *fdf)
+void		write_list(t_pixel *pixel, t_data *data, t_fdf *fdf, char *line)
 {
 	char	**numbers;
 	char	**tmp;
@@ -58,11 +58,11 @@ void		write_list(t_pixel *pixel, t_data *data, t_fdf *fdf)
 
 	data->fd = open(data->file_name, O_RDONLY, 0);
 	y = 0;
-	while (get_next_line(data->fd, &data->line))
+	while (get_next_line(data->fd, &line)) // free ok
 	{
 		x = 0;
-		if (!(numbers = ft_strsplit(data->line, ' '))) // сплитую значения в строке
-			free_error_exit("Malloc problem\n", 1, fdf);
+		if (!(numbers = ft_strsplit(line, ' '))) // сплитую значения в строке
+			free_error_exit("Malloc problem\n", 1, fdf); //allocated
 		tmp = numbers;
 		while (*numbers)
 		{
@@ -71,8 +71,8 @@ void		write_list(t_pixel *pixel, t_data *data, t_fdf *fdf)
 			pixel = (y == (data->y_max) -1 && x == data->x_max) ? NULL : next(pixel); // если еще есть точки то создаю еще одну ноду со структурой
 			numbers++;
 		}
-		ft_free_arr(tmp, data->x_max);
-		free(data->line); // защитить?
+		ft_free_arr(tmp, data->x_max); //allocated
+		ft_free(line); // allocated
 		y++;
 	}
 	close(data->fd);

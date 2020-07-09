@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:04:07 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/08 10:51:35 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/09 09:39:09 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,16 +25,15 @@ static void		find_maximum_z(char *str, t_data *data)
 
 // тут проверяется цвет. если цвет валидный то устанавливается влаг в структурку data.color
 // если хоть раз пришло не валидное значение цвета то устанавливается флаг -1 и цвет будет дефолтным
-void			z_checker(char *line, t_data *data)
+static void			z_checker(char *line, t_data *data, t_fdf *fdf)
 {
     char		**nums;
     int			i;
     int			result_of_colour_validation;
 
-    if (!(nums = ft_strsplit(line, ' ')))
+    if (!(nums = ft_strsplit(line, ' '))) //free ok
 	{
-    	free(nums);
-    	// сюда прокинуть fdf для free error exit
+    	free_error_exit("malloc error", 1, fdf); //allocated
 	}
     i = 0;
     while (nums[i])
@@ -49,10 +48,10 @@ void			z_checker(char *line, t_data *data)
 		else if (result_of_colour_validation == 1 && data->color != -1)
 			data->color = 1;
 		if (nums[i])
-			free(nums[i]);
+			free(nums[i]);// allocated
         i++;
     }
-    free(nums);
+	ft_free(nums); //allocated
 }
 
 void			read_file(char *file_name, t_data *data, t_fdf *fdf)
@@ -64,7 +63,6 @@ void			read_file(char *file_name, t_data *data, t_fdf *fdf)
     fd = 0;
 	i = 0;
     data->fd = 0;
-    data->line = NULL;
     line = NULL;
 	data->file_name = file_name; //тут записываю название файла в стуктуру что бы потом использовать в графической части
     data->color = 0;// это флаг для цветов по умолчанию 0 значит цветов в карте нет
@@ -73,11 +71,10 @@ void			read_file(char *file_name, t_data *data, t_fdf *fdf)
     data->x_max = (unsigned int) count_x_items(file_name, fdf);// тут записываю в структурку количество точек в строке
 
 	fd = open(file_name, O_RDONLY, 0);
-    while (get_next_line(fd, &line))
+    while (get_next_line(fd, &line)) //free ok
     {
-        z_checker(line, data); // тут будет валидироваться значения по z (цифра и цвет)
-        if (line)
-        	free(line);
+        z_checker(line, data, fdf); // тут будет валидироваться значения по z (цифра и цвет)
+		ft_free(line); //allocated
         i++;
     }
     close(fd);

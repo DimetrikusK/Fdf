@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/08 08:33:22 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/08 10:47:23 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/09 09:36:56 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,7 @@ int				count_y_items(char *file_name)
 	while (get_next_line(fd, &line))
 	{
 		y_max++;
-		if (line)
-			free(line);
+		ft_free(line); //allocated
 	}
 	close(fd);
 	return (y_max);
@@ -40,16 +39,14 @@ int				count_x_items(char *file_name, t_fdf *fdf)
 	char		*line;
 
 	fd = open(file_name, O_RDONLY, 0);
-	get_next_line(fd, &line);
+	get_next_line(fd, &line); //free ok
 	x_max = ft_cnt_w(line, ' ');
-	if (line)
-		free(line);
+	ft_free(line); //allocated
 	while (get_next_line(fd, &line))
 	{
 		if (x_max != ft_cnt_w(line, ' '))
 			free_error_exit("Wrong number of elements in map\n", 1, fdf);
-		if (line)
-			free(line);
+		ft_free(line); //allocated
 	}
 	close(fd);
 	return (int) (x_max);

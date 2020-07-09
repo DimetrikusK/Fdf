@@ -12,25 +12,21 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="367643f5-2d17-4ce6-8951-64a866ee9216" name="Default" comment="">
-      <change afterPath="$PROJECT_DIR$/code_src/counters.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/CMakeLists.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Makefile" beforeDir="false" afterPath="$PROJECT_DIR$/Makefile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/allocation.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/allocation.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/color.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/color.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/code_src/counters.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/counters.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/draw_line.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/draw_line.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/file_validation.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/file_validation.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/image_creation.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/image_creation.c" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/code_src/hooks_and_deals.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/hooks_and_deals.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/main.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/main.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/code_src/presets.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/presets.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/read_file.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/read_file.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/tear_down.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/tear_down.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/code_src/write_list.c" beforeDir="false" afterPath="$PROJECT_DIR$/code_src/write_list.c" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/fdf" beforeDir="false" afterPath="$PROJECT_DIR$/fdf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/fdf.dSYM/Contents/Resources/DWARF/fdf" beforeDir="false" afterPath="$PROJECT_DIR$/fdf.dSYM/Contents/Resources/DWARF/fdf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/fdf" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/headers/fdf.h" beforeDir="false" afterPath="$PROJECT_DIR$/headers/fdf.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/libft/ft_free_arr.c" beforeDir="false" afterPath="$PROJECT_DIR$/libft/ft_free_arr.c" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/libft/libft.a" beforeDir="false" afterPath="$PROJECT_DIR$/libft/libft.a" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/minilibx_macos/libmlx.a" beforeDir="false" afterPath="$PROJECT_DIR$/minilibx_macos/libmlx.a" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/minilibx_macos/libmlx.a" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/todo.txt" beforeDir="false" afterPath="$PROJECT_DIR$/todo.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -169,7 +165,7 @@
       <workItem from="1593712418420" duration="7948000" />
       <workItem from="1593754604702" duration="6268000" />
       <workItem from="1593844294114" duration="30410000" />
-      <workItem from="1594099551083" duration="21084000" />
+      <workItem from="1594099551083" duration="28926000" />
     </task>
     <servers />
   </component>
@@ -217,10 +213,14 @@
       <screen x="0" y="23" width="1440" height="833" />
     </state>
     <state x="446" y="148" key="#com.intellij.tools.ToolEditorDialog/0.23.1440.833@0.23.1440.833" timestamp="1589214742811" />
-    <state x="133" y="124" width="1171" height="620" key="DiffContextDialog" timestamp="1593879847993">
+    <state width="389" height="442" key="Diff.GoToChangePopup" timestamp="1594273531340">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
-    <state x="133" y="124" width="1171" height="620" key="DiffContextDialog/0.23.1440.877@0.23.1440.877" timestamp="1593879847993" />
+    <state width="389" height="442" key="Diff.GoToChangePopup/0.23.1440.877@0.23.1440.877" timestamp="1594273531340" />
+    <state x="133" y="124" width="1171" height="620" key="DiffContextDialog" timestamp="1594274425126">
+      <screen x="0" y="23" width="1440" height="877" />
+    </state>
+    <state x="133" y="124" width="1171" height="620" key="DiffContextDialog/0.23.1440.877@0.23.1440.877" timestamp="1594274425126" />
     <state x="551" y="228" key="EnvironmentVariablesDialog" timestamp="1588663873970">
       <screen x="0" y="23" width="1440" height="833" />
     </state>
@@ -288,12 +288,12 @@
       <screen x="0" y="23" width="1440" height="833" />
     </state>
     <state x="614" y="126" key="com.intellij.tools.ToolSelectDialog.dimensionServiceKey/0.23.1440.833@0.23.1440.833" timestamp="1589214744656" />
-    <state x="437" y="187" width="837" height="580" key="find.popup" timestamp="1594196041897">
+    <state x="437" y="187" width="837" height="580" key="find.popup" timestamp="1594276746612">
       <screen x="0" y="23" width="1440" height="877" />
     </state>
     <state x="437" y="168" width="837" height="596" key="find.popup/0.0.1440.900@0.0.1440.900" timestamp="1591530785600" />
     <state x="437" y="179" width="837" height="550" key="find.popup/0.23.1440.833@0.23.1440.833" timestamp="1589184420336" />
-    <state x="437" y="187" width="837" height="580" key="find.popup/0.23.1440.877@0.23.1440.877" timestamp="1594196041897" />
+    <state x="437" y="187" width="837" height="580" key="find.popup/0.23.1440.877@0.23.1440.877" timestamp="1594276746612" />
     <state x="379" y="74" key="refactoring.ChangeSignatureDialog" timestamp="1589101752031">
       <screen x="0" y="23" width="1440" height="833" />
     </state>

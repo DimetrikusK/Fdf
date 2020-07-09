@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/09 18:13:10 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/07 11:09:31 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/09 09:07:18 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int		close_window(t_fdf *fdf)
 {
-	free_all(fdf);
+	free_all(fdf); //allocated
 	exit(0);
 }
 

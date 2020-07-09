@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:02:49 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/08 10:34:46 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/08 10:47:23 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int			allocation(t_fdf *fdf)
 
 	if (!(data = (t_data *) malloc(sizeof(t_data))) ||
 		(!(pixel = (t_pixel *) malloc(sizeof(t_pixel)))) ||
-		(!(pixel_bak = (t_pixel *) malloc(sizeof(t_pixel)))))
+		(!(pixel_bak = (t_pixel *) malloc(sizeof(t_pixel))))) //free ok
 	{
 		free_error_exit("malloc error\n", 1, fdf);
 		return (-1);
@@ -39,7 +39,7 @@ t_pixel		*next(t_pixel *pixel)
 {
 	t_pixel		*tmp;
 
-	tmp = (t_pixel*)malloc(sizeof(t_pixel));
+	tmp = (t_pixel*)malloc(sizeof(t_pixel)); //free ok
 	pixel->next = tmp;
 	return (tmp);
 }

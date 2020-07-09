@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 18:43:50 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/05 19:50:18 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/09 07:42:15 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,17 +42,15 @@ static int		check_emptynes(char *filename)
 	fd = 0;
 	line = NULL;
 	fd = open(filename, O_RDONLY, 0);
-	get_next_line(fd, &line);
+	get_next_line(fd, &line); //free ok
 	if (line == NULL)
 	{
 		close(fd);
 		return (0);
 	}
-	if (line)
-		free(line);
-	while (get_next_line(fd, &line))
-		if (line)
-			free(line);
+	ft_free(line); //allocated
+	while (get_next_line(fd, &line)) // free ok
+		ft_free(line); //allocated
 	close(fd);
 	return (1);
 }
