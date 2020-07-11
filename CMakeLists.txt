@@ -8,7 +8,7 @@ include_directories(headers/)
 include_directories(libft/)
 include_directories(minilibx_macos/)
 
-add_executable(a.out
+add_executable(
         libft/ft_strchr.c
         libft/ft_strlen.c
         libft/ft_strsplit.c

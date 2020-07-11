@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:03:41 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/08 08:17:39 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/10 10:20:24 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,6 @@ void	scale(t_pixel *pixel, t_data *data)
 		pixel->z *= data->scale;
 		pixel = pixel->next;
 	}
-	printf("finish scale\n");
 }
 
 // тут я считаю на сколько домножать координаты что бы изображение было ровно на половинку экрана
@@ -58,8 +57,6 @@ void				setting_center(t_data *data, t_fdf *fdf)
 {
 	t_pixel			*pixel;
 	int 			image_center;
-	unsigned int	img_center;
-	unsigned int	fig_center;
 
 	pixel = fdf->h_pixel;
 	image_center = IMG_SIZE / 2;
@@ -70,10 +67,7 @@ void				setting_center(t_data *data, t_fdf *fdf)
 		pixel->z += image_center;
 		pixel = pixel->next;
 	}
-	img_center = (IMG_SIZE * (IMG_SIZE / 4)) + (IMG_SIZE / 4);
-	fig_center = (IMG_SIZE * ((data->y_max * data->scale) / 4)) +
-			((data->x_max * data->scale) / 4);
-	data->delta = img_center - fig_center;
+	(void)data;
 }
 
 void				move_centre_to_zero(t_pixel *pixel, t_data *data)

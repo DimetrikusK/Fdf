@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/09 09:54:22 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/11 11:14:35 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,6 @@ typedef struct		s_data
 	char 			*file_name;
 	int				scale;
 	int 			fd;
-	unsigned int 	delta;
 }           		t_data;
 
 // для отрисовки линий. пришлось извернуться так как в функцию можно передавать только 4 аргумента

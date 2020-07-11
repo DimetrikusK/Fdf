@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:26:06 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/09 08:38:58 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/10 09:54:47 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int			main(int ac, char **av)
 	{
 		file_validation(av[1]);
 		if (!(fdf = (t_fdf*)malloc(sizeof(t_fdf))) || allocation(fdf) != 0) //free ok
-			free_error_exit("malloc error\n", 1, fdf); // allocated
+			free_error_exit("Malloc error\n", 1, fdf); // allocated
 		read_file(av[1], fdf->h_data, fdf); // тут валидация
 		write_list(fdf->h_pixel, fdf->h_data, fdf, NULL); // тут запись в листы
 //		check_struct(fdf->h_pixel, fdf->h_data); // это просто посмотреть что записалось в листы
@@ -29,6 +29,6 @@ int			main(int ac, char **av)
 		free_all(fdf); //allocated
 	}
 	else
-		return (int) (write(1, "usage: fdf file_with_map\n", 25));
+		return (int) (write(1, "usage: ./fdf [file_with_map]\n", 25));
 	return (0);
 }

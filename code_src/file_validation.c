@@ -23,13 +23,14 @@ static int		check_end(char *name)
 	return (0);
 }
 
+//todo модифицировать в функцию открывающую файл и возвращающую fd шник
 static int		check_open(char *filename)
 {
 	int			fd;
 
 	fd = 0;
 	if (!(fd = open(filename, O_RDONLY, 0)))
-		return (0);
+		return (-1);
 	close(fd);
 	return (1);
 }
@@ -62,7 +63,7 @@ void			file_validation(char *filename)
 	if (!check_open(filename))
 		error_exit("Error: something wrong with fd\n", 1);
 	if (!check_emptynes(filename))
-		error_exit("Error: file is empty\n", 1);
+		error_exit("Error: file is empty or does not exist\n", 1);
 }
 
 

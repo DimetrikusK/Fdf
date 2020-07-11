@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:04:07 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/09 09:39:09 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/10 10:20:24 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static void			z_checker(char *line, t_data *data, t_fdf *fdf)
 
     if (!(nums = ft_strsplit(line, ' '))) //free ok
 	{
-    	free_error_exit("malloc error", 1, fdf); //allocated
+    	free_error_exit("Malloc error\n", 1, fdf); //allocated
 	}
     i = 0;
     while (nums[i])
@@ -42,7 +42,7 @@ static void			z_checker(char *line, t_data *data, t_fdf *fdf)
     	find_maximum_z(nums[i], data);
     	if (result_of_colour_validation == -1)
 		{
-    		ft_putstr("Invalid color");
+    		ft_putstr("Invalid color\n");
     		data->color = -1;
 		}
 		else if (result_of_colour_validation == 1 && data->color != -1)
@@ -56,11 +56,9 @@ static void			z_checker(char *line, t_data *data, t_fdf *fdf)
 
 void			read_file(char *file_name, t_data *data, t_fdf *fdf)
 {
-    int			fd;
     char		*line;
     int			i;
 
-    fd = 0;
 	i = 0;
     data->fd = 0;
     line = NULL;
@@ -69,13 +67,13 @@ void			read_file(char *file_name, t_data *data, t_fdf *fdf)
     data->z_max = 0; // максимальное значение по z - нужно будет для расчета скалирования
     data->y_max = (unsigned int) count_y_items(file_name);// тут записываю в структурку кол-во строк
     data->x_max = (unsigned int) count_x_items(file_name, fdf);// тут записываю в структурку количество точек в строке
-
-	fd = open(file_name, O_RDONLY, 0);
-    while (get_next_line(fd, &line)) //free ok
+	data->fd = open(file_name, O_RDONLY, 0);
+    while (get_next_line(data->fd, &line)) //free ok
     {
         z_checker(line, data, fdf); // тут будет валидироваться значения по z (цифра и цвет)
 		ft_free(line); //allocated
         i++;
     }
-    close(fd);
+    close(data->fd);
+    data->fd = 0;
 }

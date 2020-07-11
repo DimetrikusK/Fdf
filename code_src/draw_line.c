@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/10 16:15:14 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/09 08:38:58 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/09 10:43:37 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static t_draw_line_var * draw_line_presets(t_near *near, t_fdf *fdf)
 	{
 		ft_free(var);//allocated
 		ft_free(near);//allocated
-		free_error_exit("malloc error\n", 1, fdf);
+		free_error_exit("Malloc error\n", 1, fdf);
 	}
 	near->dx = abs(near->x2 - near->x1);
 	near->dy = abs(near->y2 - near->y1);
