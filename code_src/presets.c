@@ -6,18 +6,27 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:03:41 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/06 09:15:56 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/11 16:42:40 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "fdf.h"
 
-void	presets(t_fdf *fdf)
+void	presets(t_fdf *fdf, int mode)
 {
-	move_centre_to_zero(fdf->h_pixel, fdf->h_data); // для удобства вращений координаты фигуры перемещаются так, что бы ее центр оказался в начале координат(левый верхний угол)
-	setting_scale(fdf->h_data); // вычисляется на сколько можно увеличить координаты, что бы фигура была 1:3 к окну
-	scale(fdf->h_pixel, fdf->h_data); // происходит перезаписывание листов с новыми координатами
-	setting_center(fdf->h_data, fdf); // перемещение фигуры из угла в центр окна
+	if (mode == 4)
+	{
+		move_centre_to_zero(fdf->h_pixel, fdf->h_data); // для удобства вращений координаты фигуры перемещаются так, что бы ее центр оказался в начале координат(левый верхний угол)
+		setting_scale(fdf->h_data); // вычисляется на сколько можно увеличить координаты, что бы фигура была 1:3 к окну
+		scale(fdf->h_pixel, fdf->h_data); // происходит перезаписывание листов с новыми координатами
+		setting_center(fdf->h_data, fdf); // перемещение фигуры из угла в центр окна
+	}
+	else if (mode == 3)
+	{
+		move_centre_to_zero(fdf->h_pixel, fdf->h_data); // для удобства вращений координаты фигуры перемещаются так, что бы ее центр оказался в начале координат(левый верхний угол)
+		setting_scale(fdf->h_data); // вычисляется на сколько можно увеличить координаты, что бы фигура была 1:3 к окну
+		scale(fdf->h_pixel, fdf->h_data); // происходит перезаписывание листов с новыми координатами
+	}
 }
 
 void	scale(t_pixel *pixel, t_data *data)
@@ -29,28 +38,25 @@ void	scale(t_pixel *pixel, t_data *data)
 		pixel->z *= data->scale;
 		pixel = pixel->next;
 	}
-	printf("finish scale\n");
 }
 
 // тут я считаю на сколько домножать координаты что бы изображение было ровно на половинку экрана
 void				setting_scale(t_data *data)
 {
-	if (data->y_height > data->x_width)
+	if (data->y_max > data->x_max)
 	{
-		if (IMG_SIZE / data->y_height != 3)
-			data->scale = (int) (IMG_SIZE / 3.0 / data->y_height);
+		if (IMG_SIZE / data->y_max != 3)
+			data->scale = (int) (IMG_SIZE / 3.0 / data->y_max);
 	}
 	else
-		if (IMG_SIZE / data->x_width != 3)
-			data->scale = (int) (IMG_SIZE / 3.0 / data->x_width);
+		if (IMG_SIZE / data->x_max != 3)
+			data->scale = (int) (IMG_SIZE / 3.0 / data->x_max);
 }
 
 void				setting_center(t_data *data, t_fdf *fdf)
 {
 	t_pixel			*pixel;
 	int 			image_center;
-	unsigned int	img_center;
-	unsigned int	fig_center;
 
 	pixel = fdf->h_pixel;
 	image_center = IMG_SIZE / 2;
@@ -61,16 +67,13 @@ void				setting_center(t_data *data, t_fdf *fdf)
 		pixel->z += image_center;
 		pixel = pixel->next;
 	}
-	img_center = (IMG_SIZE * (IMG_SIZE / 4)) + (IMG_SIZE / 4);
-	fig_center = (IMG_SIZE * ((data->y_height * data->scale) / 4)) +
-			((data->x_width * data->scale) / 4);
-	data->delta = img_center - fig_center;
+	(void)data;
 }
 
 void				move_centre_to_zero(t_pixel *pixel, t_data *data)
 {
-	unsigned int	half_x = data ->x_width / 2;
-	unsigned int	half_y = data ->y_height / 2;
+	unsigned int	half_x = data ->x_max / 2;
+	unsigned int	half_y = data ->y_max / 2;
 	int				half_z;
 
 	half_z = data ->z_max / 2;
@@ -82,4 +85,3 @@ void				move_centre_to_zero(t_pixel *pixel, t_data *data)
 		pixel = pixel->next;
 	}
 }
-

@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:02:49 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/06 09:22:45 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/09 10:14:59 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ int			allocation(t_fdf *fdf)
 
 	if (!(data = (t_data *) malloc(sizeof(t_data))) ||
 		(!(pixel = (t_pixel *) malloc(sizeof(t_pixel)))) ||
-		(!(pixel_bak = (t_pixel *) malloc(sizeof(t_pixel)))))
+		(!(pixel_bak = (t_pixel *) malloc(sizeof(t_pixel))))) //free ok
 	{
-		free_error_exit("malloc error", 1, fdf);
+		free_error_exit("Malloc error\n", 1, fdf);
 		return (-1);
 	}
 	pixel->next = NULL;
@@ -39,9 +39,17 @@ t_pixel		*next(t_pixel *pixel)
 {
 	t_pixel		*tmp;
 
-	tmp = (t_pixel*)malloc(sizeof(t_pixel));
+	tmp = (t_pixel*)malloc(sizeof(t_pixel)); //free ok
 	pixel->next = tmp;
 	return (tmp);
+}
+
+static void		copying(t_pixel *source, t_pixel *replica)
+{
+	replica->x = source->x;
+	replica->y = source->y;
+	replica->z = source->z;
+	replica->color = source->color;
 }
 
 void		backup_pixel(t_fdf *fdf, int mode)
@@ -59,10 +67,7 @@ void		backup_pixel(t_fdf *fdf, int mode)
 	if (source)
 		while (source)
 		{
-			replica->x = source->x;
-			replica->y = source->y;
-			replica->z = source->z;
-			replica->color = source->color;
+			copying(source, replica);
 			if (source->next && mode == 1)
 				replica = next(replica);
 			else if (source->next && mode == 0)
@@ -72,5 +77,5 @@ void		backup_pixel(t_fdf *fdf, int mode)
 			source = source->next;
 		}
 	else
-		free_error_exit("Проблема при создании бэкапа", 1, fdf);
+		free_error_exit("Backup creation error\n", 1, fdf);
 }

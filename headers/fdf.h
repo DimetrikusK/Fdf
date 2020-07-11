@@ -6,19 +6,19 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:42:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/06 09:05:28 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/11 11:14:35 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FDF_H
 # define FDF_H
 
-# include "../minilibx_macos/mlx.h"
+# include "mlx.h"
 # include <unistd.h>
 # include <sys/types.h>
 # include <sys/stat.h>
 # include <fcntl.h>
-# include "../libft/libft.h"
+# include "libft.h"
 # include <math.h>
 # include <stdio.h>
 
@@ -30,8 +30,13 @@
 # define ZOX 18
 # define ZOY 19
 # define ISO 20
-# define BACK 29
+# define PARALLEL 29
 # define COLOR 49
+
+# define LEFT 123
+# define RIGHT 124
+# define UP 125
+# define DOWN 126
 
 # define GREEN 0x00FF00
 # define PINK 0xFF1493
@@ -52,14 +57,14 @@ typedef struct		s_pixel
 // типо кол-ва строк столбцов. флаг цвета. имя карты
 typedef struct		s_data
 {
-	unsigned int	x_width;
-	unsigned int	y_height;
+	unsigned int	x_max;
+	unsigned int	y_max;
 	int 			z_max;
 	int     		color;
 	t_pixel			*h_pixel;
 	char 			*file_name;
 	int				scale;
-	unsigned int 	delta;
+	int 			fd;
 }           		t_data;
 
 // для отрисовки линий. пришлось извернуться так как в функцию можно передавать только 4 аргумента
@@ -90,6 +95,15 @@ typedef struct		s_fdf
 	int 			color_flag;
 }					t_fdf;
 
+typedef struct 		s_draw_line_var
+{
+	int			error;
+	int			signX;
+	int			signY;
+	int			coordinate;
+	int 		error2;
+}					t_draw_line_var;
+
 void 				ft_connect(t_fdf *fdf, t_data *name);
 void 				create_image(t_fdf *fdf, t_pixel *pixel, t_data *data);
 int					refresh(t_fdf *fdf, t_pixel *pixel);
@@ -101,7 +115,7 @@ void				projection(t_fdf *fdf, int key);
 void				clear_image(t_fdf *fdf);
 void 				scale(t_pixel *pixel, t_data *data);
 void				read_file(char *file_name, t_data *data, t_fdf *fdf);
-void 				write_list(char *file_name, t_pixel *pixel, t_data *data, t_fdf *fdf);
+void 				write_list(t_pixel *pixel, t_data *data, t_fdf *fdf, char *line);
 void				check_struct(t_pixel *pixel, t_data *data);
 int					has_a_color(char *item);
 int					color_is_valid(char *color);
@@ -118,5 +132,8 @@ int					allocation(t_fdf *fdf);
 void				free_all(t_fdf *fdf);
 void				backup_pixel(t_fdf *fdf, int mode);
 void                colorize(t_fdf *fdf);
-void				presets(t_fdf *fdf);
+void				presets(t_fdf *fdf, int mode);
+int					count_x_items(char *file_name, t_fdf *fdf);
+int					count_y_items(char *file_name);
+void				ft_free(void *item);
 #endif

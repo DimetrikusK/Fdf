@@ -20,6 +20,7 @@ void	*ft_free_arr(char **str, size_t n)
 		n--;
 	}
 	ft_strdel(str);
-	free(str);
+	if (str)
+		free(str);
 	return (NULL);
 }
