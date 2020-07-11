@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:03:41 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/10 10:20:24 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/11 16:42:40 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,4 +85,3 @@ void				move_centre_to_zero(t_pixel *pixel, t_data *data)
 		pixel = pixel->next;
 	}
 }
-

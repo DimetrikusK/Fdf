@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 18:43:50 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/09 07:42:15 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/11 12:44:34 by dtaisha          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,5 +65,3 @@ void			file_validation(char *filename)
 	if (!check_emptynes(filename))
 		error_exit("Error: file is empty or does not exist\n", 1);
 }
-
-

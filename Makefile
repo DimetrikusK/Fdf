@@ -6,7 +6,7 @@
 #   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        #
 #                                                +#+#+#+#+#+   +#+           #
 #   Created: 2020/05/09 19:47:36 by dtaisha           #+#    #+#             #
-#   Updated: 2020/07/11 12:42:05 by dtaisha          ###   ########lyon.fr   #
+#   Updated: 2020/07/11 15:28:26 by dtaisha          ###   ########lyon.fr   #
 #                                                                            #
 # ************************************************************************** #
 
@@ -38,7 +38,7 @@ SRC_FILES = main.c connect.c errors.c file_validation.c hooks_and_deals.c \
 			counters.c
 SRC = $(addprefix $(SRC_DIR), $(SRC_FILES))
 
-OBJ_DIR = objects/
+OBJ_DIR = ./code_src/objects/
 OBJ_FILES = $(patsubst %.c, %.o, $(SRC_FILES))
 OBJ	= $(addprefix $(OBJ_DIR), $(OBJ_FILES))
 
@@ -58,25 +58,25 @@ $(OBJ_DIR)%.o : $(SRC_DIR)%.c $(HEADER)
 
 $(LIBFT):
 	@$(MAKE) -sC $(LIBFT_DIR)
-	@echo "make libft finish"
+	@echo "------------make libft finish------------"
 
 $(MINILIBX):
 	@$(MAKE) -sC $(MINILIBX_DIR)
-	@echo "make minilibx finish"
+	@echo "------------make minilibx finish------------"
 
 clean:
 	@$(MAKE) -sC $(LIBFT_DIR) clean
 	@$(MAKE) -sC $(MINILIBX_DIR) clean
 	@rm -rf $(OBJ_DIR)
-	@echo "clean finish"
+	@echo "------------clean finish------------"
 
 fclean: clean
 	@rm -f $(LIBFT)
 	@rm -f $(MINILIBX)
 	@rm -f $(NAME)
-	@echo "fclean finish"
+	@echo "------------fclean finish------------"
 
 re:
 	@$(MAKE) fclean
 	@$(MAKE) all
-	@echo "fclean all finish"
+	@echo "------------fclean all finish------------"

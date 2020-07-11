@@ -41,18 +41,12 @@ add_executable(
         code_src/text_menu.c
         libft/ft_strsub.c
         headers/fdf.h
-#        minilibx_macos/Makefile
-#        minilibx_macos/mlx.h
-#        minilibx_macos/font.c
         minilibx_macos/mlx_init_loop.m
-#        minilibx_macos/mlx_int.h
         minilibx_macos/mlx_int_str_to_wordtab.c
         minilibx_macos/mlx_new_image.m
-#        minilibx_macos/mlx_new_window.h
         minilibx_macos/mlx_new_window.m
         minilibx_macos/mlx_shaders.c
         minilibx_macos/mlx_xpm.c
-#        minilibx_macos/libmlx.a
         code_src/main.c
         libft/ft_atoi_base.c
         code_src/read_file.c
