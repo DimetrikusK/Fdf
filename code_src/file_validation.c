@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   file_validation.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
+/*   By: jsabina <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2020/05/05 18:43:50 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/11 12:44:34 by dtaisha          ###   ########lyon.fr   */
+/*   Created: 2020/07/12 18:40:16 by jsabina           #+#    #+#             */
+/*   Updated: 2020/07/12 18:40:52 by jsabina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,6 @@ static int		check_end(char *name)
 	return (0);
 }
 
-//todo модифицировать в функцию открывающую файл и возвращающую fd шник
 static int		check_open(char *filename)
 {
 	int			fd;
@@ -43,15 +42,15 @@ static int		check_emptynes(char *filename)
 	fd = 0;
 	line = NULL;
 	fd = open(filename, O_RDONLY, 0);
-	get_next_line(fd, &line); //free ok
+	get_next_line(fd, &line);
 	if (line == NULL)
 	{
 		close(fd);
 		return (0);
 	}
-	ft_free(line); //allocated
-	while (get_next_line(fd, &line)) // free ok
-		ft_free(line); //allocated
+	ft_free(line);
+	while (get_next_line(fd, &line))
+		ft_free(line);
 	close(fd);
 	return (1);
 }

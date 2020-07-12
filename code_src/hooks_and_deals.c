@@ -6,15 +6,15 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/09 18:13:10 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/09 09:07:18 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/12 17:43:56 by jsabina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "fdf.h"
 
-int		close_window(t_fdf *fdf)
+int					close_window(t_fdf *fdf)
 {
-	free_all(fdf); //allocated
+	free_all(fdf);
 	exit(0);
 }
 
@@ -44,14 +44,14 @@ static void			move(t_fdf *fdf, int key)
 	refresh(fdf, fdf->h_pixel);
 }
 
-int		buttons_press(int key, t_fdf *fdf)
+int					buttons_press(int key, t_fdf *fdf)
 {
 	if (key == ESC)
 		close_window(fdf);
 	else if (key == PARALLEL || key == ZOX || key == ZOY || key == ISO)
 		projection(fdf, key);
 	else if (key == COLOR)
-        colorize(fdf);
+		colorize(fdf);
 	else if (key == LEFT || key == RIGHT || key == UP || key == DOWN)
 		move(fdf, key);
 	return (0);

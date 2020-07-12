@@ -6,21 +6,21 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/07/04 14:02:49 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/07/09 10:14:59 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/12 17:24:44 by jsabina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "fdf.h"
 
-int			allocation(t_fdf *fdf)
+int					allocation(t_fdf *fdf)
 {
 	t_data		*data;
 	t_pixel		*pixel;
 	t_pixel		*pixel_bak;
 
-	if (!(data = (t_data *) malloc(sizeof(t_data))) ||
-		(!(pixel = (t_pixel *) malloc(sizeof(t_pixel)))) ||
-		(!(pixel_bak = (t_pixel *) malloc(sizeof(t_pixel))))) //free ok
+	if (!(data = (t_data *)malloc(sizeof(t_data))) ||
+			(!(pixel = (t_pixel *)malloc(sizeof(t_pixel)))) ||
+			(!(pixel_bak = (t_pixel *)malloc(sizeof(t_pixel)))))
 	{
 		free_error_exit("Malloc error\n", 1, fdf);
 		return (-1);
@@ -34,17 +34,16 @@ int			allocation(t_fdf *fdf)
 	return (0);
 }
 
-// это создается новая нода листов ты пидор
-t_pixel		*next(t_pixel *pixel)
+t_pixel				*next(t_pixel *pixel)
 {
 	t_pixel		*tmp;
 
-	tmp = (t_pixel*)malloc(sizeof(t_pixel)); //free ok
+	tmp = (t_pixel*)malloc(sizeof(t_pixel));
 	pixel->next = tmp;
 	return (tmp);
 }
 
-static void		copying(t_pixel *source, t_pixel *replica)
+static void			copying(t_pixel *source, t_pixel *replica)
 {
 	replica->x = source->x;
 	replica->y = source->y;
@@ -52,7 +51,7 @@ static void		copying(t_pixel *source, t_pixel *replica)
 	replica->color = source->color;
 }
 
-void		backup_pixel(t_fdf *fdf, int mode)
+void				backup_pixel(t_fdf *fdf, int mode)
 {
 	t_pixel		*source;
 	t_pixel		*replica;
