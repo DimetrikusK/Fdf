@@ -6,13 +6,13 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/11 10:57:59 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/05/11 10:57:59 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/17 19:38:21 by jsabina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void	ft_swap(int	*a, int *b)
+void	ft_swap(int *a, int *b)
 {
 	int temp;
 

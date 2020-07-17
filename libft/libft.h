@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:41:27 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/05/05 11:41:27 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/17 19:39:53 by jsabina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ typedef struct		s_list
 	struct s_list	*next;
 }					t_list;
 
-int		get_next_line(const int fd, char **line);
+int					get_next_line(const int fd, char **line);
 size_t				ft_strlen(const char *str);
 void				*ft_memset(void *s, int c, size_t n);
 void				ft_bzero(void *s, size_t n);

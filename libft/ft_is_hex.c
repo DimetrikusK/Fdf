@@ -6,13 +6,13 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:28:24 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/05/05 11:28:24 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/17 19:35:10 by jsabina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int ft_is_hex(char c)
+int	ft_is_hex(char c)
 {
 	return (ft_isdigit(c) || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F'));
 }

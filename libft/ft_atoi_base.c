@@ -6,7 +6,7 @@
 /*   By: dtaisha <dtaisha@student.21-school.ru>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2020/05/05 11:13:56 by dtaisha           #+#    #+#             */
-/*   Updated: 2020/05/05 11:23:55 by dtaisha          ###   ########lyon.fr   */
+/*   Updated: 2020/07/17 19:37:07 by jsabina          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,6 @@ static int		is_valid(char c, int base)
 
 	digits = "0123456789abcdef";
 	digits2 = "0123456789ABCDEF";
-
 	while (base--)
 		if (digits[base] == c || digits2[base] == c)
 			return (1);
@@ -37,10 +36,10 @@ static int		int_value(char c)
 	return (0);
 }
 
-int		ft_atoi_base(const char *str, int which_base)
+int				ft_atoi_base(const char *str, int which_base)
 {
-	int result;
-	int sign;
+	int		result;
+	int		sign;
 
 	result = 0;
 	while (ft_is_space(*str))

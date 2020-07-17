@@ -92,11 +92,11 @@ typedef struct		s_fdf
 
 typedef struct		s_draw_line_var
 {
-	int				error;
+	int				delta;
 	int				sign_x;
 	int				sign_y;
 	int				coordinate;
-	int				error2;
+	int				delta2;
 }					t_draw_line_var;
 
 void				ft_connect(t_fdf *fdf, t_data *name);
